@@ -10,7 +10,7 @@ index.html 에서는 HZ-* 마커 안쪽과 HZ-KIT-CSS 마커 안쪽만 건드립
 """
 import html
 
-SITE = "https://hubrizjeon.github.io/hyetaekzone/"
+SITE = "https://hyetaekzone.pages.dev/"
 STATS = "https://hyetaekzone-stats.baglebagle.workers.dev/e"
 SHARE_URL = SITE + "?ref=share"
 TITLE = "오늘의 실속 혜택 · 돌봄플러스 혜택존"

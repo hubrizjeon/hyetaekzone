@@ -1,5 +1,12 @@
 # 돌봄플러스 혜택존 — 시스템 인수인계 / 교차검토 문서
 
+
+> **2026-12-15 Cloudflare Pages 이전 (대표 지시)**: 주 주소는 **https://hyetaekzone.pages.dev/** (Cloudflare Pages 프로젝트 `hyetaekzone`, 직접 업로드 방식). GitHub Pages(hubrizjeon.github.io/hyetaekzone)는 당분간 함께 살려 둠.
+> - 배포: `update.sh` 가 GitHub 푸시 뒤 `scripts/cf_deploy.sh` 로 Cloudflare 에도 올림 (공개용 html·png·manifest·blog 만 올림). 새 wrangler 는 Pages 를 Workers 로 넘기려 하지만 이 프로젝트는 이미 만들어져 있어 `--force` 불필요.
+> - GitHub Actions 도 비밀값 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 가 있으면 자동 정리·핫딜 뒤 Cloudflare 에 올림 (없으면 건너뜀, 대표 등록 필요).
+> - 공유 링크·미리보기(site_kit.py SITE), Worker `SITE_URL`(카카오 로그인 후 돌아오는 곳)을 pages.dev 로 변경. Worker CORS 에 pages.dev 추가(github.io 도 유지). 카카오 redirect_uri 는 Worker 주소라 그대로.
+> - github.io 에서 로그인해 둔 회원은 pages.dev 에서 한 번 다시 로그인해야 함 (로그인 정보가 주소별로 저장됨).
+
 > 이 문서는 다른 AI(ChatGPT 등)나 외부 개발자가 이 프로젝트를 **처음부터 이해하고 함께 개발**할 수 있도록 작성된 자립형 문서입니다.
 > 최종 갱신: 2026-09-10 (목)
 

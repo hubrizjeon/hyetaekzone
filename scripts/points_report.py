@@ -20,7 +20,7 @@ def main():
     m, o, c, s = d["members"], d["newOrders"], d["cashPending"], d["settings"]
     out = ["🪙 포인트 현황 (최근 24시간)"]
     if c["n"]:
-        out.append(f"- 💸 현금 교환 대기 {c['n']}건 · {won(c['amt'])}P (가장 오래된 신청 {md(c['oldest'])}) → https://hubrizjeon.github.io/hyetaekzone/admin.html")
+        out.append(f"- 💸 현금 교환 대기 {c['n']}건 · {won(c['amt'])}P (가장 오래된 신청 {md(c['oldest'])}) → https://hyetaekzone.pages.dev/admin.html")
     else:
         out.append("- 현금 교환 대기: 없음")
     nt = f" · 약관 미동의 {m['noterms']}명" if m.get("noterms") else ""

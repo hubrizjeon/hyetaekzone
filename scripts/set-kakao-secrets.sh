@@ -13,4 +13,4 @@ read -r -s -p "카카오 REST API 키 (이미 넣었으면 그냥 Enter): " REST
 read -r -s -p "클라이언트 시크릿 코드 (카카오 콘솔 [앱] > [플랫폼 키] > [REST API 키] > 클라이언트 시크릿): " SEC; echo
 [ -n "$SEC" ] && put KAKAO_CLIENT_SECRET "$SEC" || echo "— 클라이언트 시크릿은 건너뜀 (카카오 콘솔에서 '사용'이면 로그인 안 됨: KOE010)"
 unset REST SEC
-echo "끝. 1분 뒤 https://hubrizjeon.github.io/hyetaekzone/my.html 에서 「카카오로 시작하기」를 눌러 보세요."
+echo "끝. 1분 뒤 https://hyetaekzone.pages.dev/my.html 에서 「카카오로 시작하기」를 눌러 보세요."

@@ -16,7 +16,14 @@ git commit -m "$MSG"
 git pull --rebase -q || { echo "❌ GitHub 쪽 변경과 겹쳐 자동으로 합치지 못했습니다. git status 를 확인하세요."; exit 1; }
 git push
 
-URL=$(gh api repos/{owner}/{repo}/pages --jq '.html_url' 2>/dev/null || echo "")
 echo
-echo "✅ 푸시 완료. 30~60초 뒤 반영됩니다."
-[ -n "$URL" ] && echo "🔗 $URL"
+echo "✅ 푸시 완료 (GitHub). Cloudflare Pages 에 올립니다..."
+# 주 주소는 Cloudflare Pages. 실패해도 GitHub 푸시는 이미 끝났으니 경고만 남깁니다.
+if WRANGLER_HIDE_BANNER=true bash scripts/cf_deploy.sh >/tmp/hz-cf-deploy.log 2>&1; then
+  echo "✅ Cloudflare 배포 완료"
+  echo "🔗 https://hyetaekzone.pages.dev/"
+else
+  echo "⚠️ Cloudflare 배포 실패 — /tmp/hz-cf-deploy.log 확인 (GitHub Pages 는 30~60초 뒤 반영)"
+  tail -5 /tmp/hz-cf-deploy.log
+  exit 2
+fi

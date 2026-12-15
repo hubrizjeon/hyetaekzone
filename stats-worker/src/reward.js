@@ -31,7 +31,7 @@ const now = () => Math.floor(Date.now() / 1000);
 const kst = (offsetDays = 0) => new Date(Date.now() + 9 * 3600e3 - offsetDays * 86400e3);
 const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
 const kstMidnight = () => { const d = kst(); return Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 1000) - 9 * 3600; };
-const siteUrl = env => env.SITE_URL || 'https://hubrizjeon.github.io/hyetaekzone/';
+const siteUrl = env => env.SITE_URL || 'https://hyetaekzone.pages.dev/';
 const json = (data, status, headers) =>
   new Response(JSON.stringify(data), { status, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 const num = v => Number(v) || 0;
