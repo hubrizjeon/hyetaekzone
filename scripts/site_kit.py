@@ -118,7 +118,7 @@ def track_block(page):
       var en=(document.documentElement.lang||'').indexOf('en')===0;
       var el=document.createElement('p'); el.className='hz-visitors';
       el.style.cssText='text-align:center;font-size:13px;color:var(--mut);margin:14px 0 0';
-      el.textContent=en?('👀 '+n.toLocaleString('en-US')+' visitors today'):('👀 오늘 '+n.toLocaleString('ko-KR')+'명이 방문했어요');
+      el.textContent=en?('👀 '+n.toLocaleString('en-US')+(n===1?' visitor':' visitors')+' today'):('👀 오늘 '+n.toLocaleString('ko-KR')+'명이 방문했어요');
       var f=document.querySelector('footer'); if(f) f.insertAdjacentElement('afterend',el); else document.body.appendChild(el);
     }).catch(function(){});
   }, first?1500:0);
