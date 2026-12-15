@@ -223,6 +223,34 @@ CSS = CSS_START + """
   .rw-bonus[hidden]{display:none!important}
     .rw-doc h3{font-size:19px;margin:18px 0 4px}
   .rw-doc ul{margin-left:22px;color:var(--sub)}
+  /* 이번 주 주제별 모음 */
+  .tm-wrap{margin:8px 0 26px}
+  .tm-title{font-size:23px;font-weight:900;margin:6px 0 4px}
+  .tm-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+  .tm-chips a{display:block;text-align:center;font-weight:800;font-size:18px;padding:14px 8px;border-radius:14px;
+    border:3px solid var(--c);color:var(--c);text-decoration:none;background:var(--card)}
+  .tm-sec{margin-top:26px;border-top:5px solid var(--c);padding-top:14px;scroll-margin-top:12px}
+  .tm-head{display:flex;gap:12px;align-items:center}
+  .tm-emoji{font-size:32px}
+  .tm-name{font-size:23px;font-weight:900;color:var(--c)}
+  .tm-sub{font-size:15px;color:var(--mut);font-weight:600}
+  .tm-why{font-size:17px;color:var(--sub);margin:8px 0 12px}
+  .tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tm-card{display:flex;flex-direction:column;border:2px dashed #e5b9c4;border-radius:14px;padding:10px;
+    background:var(--card);color:var(--txt);text-decoration:none}
+  .tm-card img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+  .tm-pn{font-size:16px;line-height:1.4;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+  .tm-pp{font-size:21px;font-weight:900;margin-top:4px}
+  .tm-ps{font-size:14px;color:var(--mut)}
+  .tm-pb{margin-top:8px;text-align:center;background:#e11d48;color:#fff;font-weight:800;font-size:16px;
+    border-radius:10px;padding:10px 4px}
+  .tm-more{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:12px;border:2px solid var(--c);
+    color:var(--c);font-weight:800;text-decoration:none}
+  .hd-themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+  .hd-themes b{width:100%;font-size:17px;color:var(--sub)}
+  .hd-themes a{display:inline-flex;align-items:center;border:2px solid var(--c);color:var(--c);background:var(--card);
+    font-weight:800;font-size:17px;padding:8px 14px;border-radius:999px;text-decoration:none}
   """ + CSS_END
 
 NOTICE = """
@@ -566,6 +594,104 @@ def fallback_card(url, affiliate):
     </div>"""
 
 
+# ── 이번 주 주제별 모음 (scripts/themes.json · 매주 월요일 교체) ──────────────────────────
+THEMES_FILE = HERE / "themes.json"
+THEME_PER_KW = 2            # 검색어 하나에서 싣는 상품 수
+
+
+def load_themes():
+    import json
+    try:
+        data = json.loads(THEMES_FILE.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    out = []
+    for th in data.get("themes") or []:
+        if re.fullmatch(r"[a-z0-9]{1,20}", th.get("id", "")) and th.get("keywords"):
+            out.append(th)
+    return out
+
+
+def fetch_themes(themes):
+    """주제마다 검색어별로 쿠팡 검색 → 상품 몇 개. 실패한 검색어·주제는 건너뛴다."""
+    out, errs = [], []
+    for th in themes:
+        sub, cap = SUB_ID + th["id"], int(th.get("max_price") or 10**9)
+        items, seen, more = [], set(), ""
+        for kw in th["keywords"]:
+            try:
+                st, body = C.search(kw, limit=6, sub_id=sub)
+            except Exception as ex:  # noqa: BLE001
+                st, body = 0, {"err": str(ex)}
+            if not _ok(st, body):
+                errs.append(f"주제 {th['id']} 「{kw}」 HTTP {st}")
+                continue
+            data = body.get("data") or {}
+            more = more or data.get("landingUrl") or ""
+            n = 0
+            for it in data.get("productData") or []:
+                name, url, img = (it.get("productName") or "").strip(), it.get("productUrl") or "", it.get("productImage") or ""
+                try:
+                    price = int(float(it.get("productPrice") or 0))
+                except (TypeError, ValueError):
+                    price = 0
+                pid = it.get("productId")
+                if (not name or not url.startswith("https://link.coupang.com/") or not img.startswith("https://")
+                        or price <= 0 or price > cap or pid in seen):
+                    continue
+                seen.add(pid)
+                items.append(dict(name=name, price=price, url=url, img=img, rocket=bool(it.get("isRocket"))))
+                n += 1
+                if n == THEME_PER_KW:
+                    break
+            time.sleep(0.3)
+        if items:
+            if not more.startswith("https://link.coupang.com/"):
+                more = ""
+            out.append(dict(th, items=items, more=more))
+    return out, errs
+
+
+def theme_card(p):
+    ship = "🚀 로켓배송" if p["rocket"] else "📦 일반배송"
+    return (f'\n      <a class="tm-card" href="{E(p["url"])}" target="_blank" rel="noopener nofollow sponsored">'
+            f'<img src="{E(p["img"])}" alt="" loading="lazy"><span class="tm-pn">{E(p["name"])}</span>'
+            f'<span class="tm-pp">{p["price"]:,}원</span><span class="tm-ps">{ship} · 광고</span>'
+            f'<span class="tm-pb">쿠팡에서 보기 →</span></a>')
+
+
+def themes_page(tt, st):
+    if not tt:
+        return ""
+    chips = "".join(f'\n      <a href="#t-{E(th["id"])}" style="--c:{E(th["color"])}">{E(th["emoji"])} {E(th["title"])}</a>' for th in tt)
+    secs = ""
+    for th in tt:
+        more = (f'\n    <a class="tm-more" href="{E(th["more"])}" target="_blank" rel="noopener nofollow sponsored">'
+                f'「{E(th["title"])}」 쿠팡에서 더 보기 →</a>') if th["more"] else ""
+        secs += f"""
+  <section class="tm-sec" id="t-{E(th['id'])}" style="--c:{E(th['color'])}">
+    <div class="tm-head"><span class="tm-emoji">{E(th['emoji'])}</span><div><div class="tm-name">{E(th['title'])}</div><div class="tm-sub">{E(th.get('sub', ''))}</div></div></div>
+    <p class="tm-why">{E(th.get('why', ''))}</p>
+    <div class="tm-grid">{"".join(theme_card(p) for p in th['items'])}
+    </div>{more}
+  </section>"""
+    return f"""
+  <div class="tm-wrap" id="themes">
+    <h2 class="tm-title">🗂️ 이번 주 주제별 모음</h2>
+    <p class="hd-stamp">쿠팡 가격 확인: {E(st)} · 모두 제휴 광고</p>
+    <div class="tm-chips">{chips}
+    </div>{secs}
+  </div>
+  <h2 class="tm-title">🔥 오늘의 핫딜 전체</h2>"""
+
+
+def themes_chips(tt):
+    if not tt:
+        return ""
+    links = "".join(f'\n      <a href="hotdeal.html#t-{E(th["id"])}" style="--c:{E(th["color"])}">{E(th["emoji"])} {E(th["title"])}</a>' for th in tt)
+    return f'\n    <div class="hd-themes"><b>이번 주 주제별 모음</b>{links}\n    </div>'
+
+
 def main_picks(picks):
     """메인 대표 상품 — 되도록 서로 다른 카테고리에서 하나씩 (골드박스 → 인기 순)."""
     out, used = [], set()
@@ -598,7 +724,7 @@ def filters(picks):
     return out
 
 
-def main_block(picks, st, fb):
+def main_block(picks, st, fb, tt=()):
     cards = "".join(card(p, st) for p in main_picks(picks)) if picks else fb
     chips = [f for f in filters(picks) if f[0] != "all"][:MAIN_CHIPS]
     cats = "".join(f'\n      <a href="hotdeal.html#g-{fid}">{E(label)}</a>' for fid, label in chips)
@@ -615,7 +741,7 @@ def main_block(picks, st, fb):
         <div class="cat-title">오늘의 핫딜</div>
         <div class="cat-note">쿠팡 골드박스·인기 상품 · 제휴 링크 · {E(st)} 기준</div>
       </div>
-    </div>{NOTICE}{REWARD_BAR}{search_form('hd-mf')}{cards}{more}
+    </div>{NOTICE}{REWARD_BAR}{search_form('hd-mf')}{cards}{themes_chips(tt)}{more}
   </section>
   {REWARD_SCRIPT}
   {P_END}
@@ -654,7 +780,7 @@ def apply_index(src, block):
     return K.apply_main(src)
 
 
-def build_page(index_src, picks, st, fb, now):
+def build_page(index_src, picks, st, fb, now, tt=()):
     head = index_src[:index_src.index("</head>")]
     head = re.sub(r"<title>.*?</title>", "<title>오늘의 핫딜 · 돌봄플러스 혜택존</title>", head, count=1, flags=re.S)
     head = K.page_head(head)
@@ -694,7 +820,7 @@ def build_page(index_src, picks, st, fb, now):
   <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
 {NOTICE}
   <p class="hd-stamp">쿠팡 가격 확인: {E(st)} · 가격은 수시로 바뀝니다</p>{REWARD_BAR}{search_form('hd-sf')}
-  <section id="hd-sres" aria-live="polite" hidden></section>{tools}
+  <section id="hd-sres" aria-live="polite" hidden></section>{themes_page(tt, st)}{tools}
 {body}
 
   <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
@@ -773,9 +899,16 @@ def main():
         url, fb_aff = fallback_link()
         fb = fallback_card(url, fb_aff)
 
+    themes = load_themes()
+    try:
+        tt, terrs = fetch_themes(themes) if themes and not a.force_fallback else ([], [])
+    except Exception as ex:  # noqa: BLE001 — 주제 모음이 실패해도 핫딜은 그대로 만든다
+        tt, terrs = [], [f"주제별 모음 실패: {ex}"]
+    errs += terrs
+
     old = INDEX.read_text(encoding="utf-8")
-    new = apply_index(old, main_block(picks, st, fb))
-    page = build_page(new, picks, st, fb, now)
+    new = apply_index(old, main_block(picks, st, fb, tt))
+    page = build_page(new, picks, st, fb, now, tt)
     validate(old, new, page)
 
     print(f"쿠팡 가격 확인 시각: {st}")
@@ -792,6 +925,8 @@ def main():
     for name, why in skipped:
         print(f"  - 뺌: {name[:26]} ({why})")
 
+    if themes:
+        print(f"주제별 모음 {len(tt)}/{len(themes)}개: " + " · ".join(f"{th['emoji']} {th['title']} {len(th['items'])}" for th in tt))
     if a.check:
         print("(--check: 파일은 바꾸지 않았습니다)")
         return 0

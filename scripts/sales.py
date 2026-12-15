@@ -22,13 +22,18 @@ def get(name):
 
 def src(row):
     sid = row.get("subId") or ""
-    return "혜택존" if sid == "hyetaekzone" else f"회원 {sid}" if sid.startswith("hzm") else "기타"
+    if sid == "hyetaekzone":
+        return "혜택존"
+    if sid.startswith("hyetaekzone"):          # 주제별 모음 (scripts/themes.json 의 id)
+        return f"주제 {sid[len('hyetaekzone'):]}"
+    return f"회원 {sid}" if sid.startswith("hzm") else "기타"
 won = lambda n: f"{int(round(n)):,}원"
 d = lambda s: f"{int(s[4:6])}/{int(s[6:8])}"
 
 clicks, orders, cancels, comm = get("clicks"), get("orders"), get("cancels"), get("commission")
 print(f"📊 쿠팡파트너스 실적 {start:%-m/%-d} ~ {end:%-m/%-d} (최근 {days}일)\n")
-for who in ["혜택존"] + sorted({src(r) for r in orders + clicks if src(r).startswith("회원")}) + ["기타"]:
+for who in (["혜택존"] + sorted({src(r) for r in orders + clicks if src(r).startswith("주제")})
+            + sorted({src(r) for r in orders + clicks if src(r).startswith("회원")}) + ["기타"]):
     c = sum(r.get("click", 0) for r in clicks if src(r) == who)
     oids = {r["orderId"] for r in orders if src(r) == who}
     gmv = sum(r.get("gmv", 0) for r in orders if src(r) == who)
