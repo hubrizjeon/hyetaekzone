@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 P_START, P_END = "<!-- PARTNERS:START", "<!-- PARTNERS:END -->"
+EMPTY_EN = '<p class="hz-empty" style="font-size:17px;color:var(--mut);margin:4px 0 14px">New deals are coming soon.</p>'
 EMPTY = '<p class="hz-empty" style="font-size:17px;color:var(--mut);margin:4px 0 14px">새 소식을 준비하고 있어요. 곧 채워집니다.</p>'
 
 
@@ -65,7 +66,7 @@ def card_spans(src):
     return spans
 
 
-def run(src, today):
+def run(src, today, empty=None):
     removed, kept_unknown = [], 0
     for s, e in reversed(card_spans(src)):
         block = src[s:e]
@@ -91,7 +92,7 @@ def run(src, today):
         body = m.group(0)
         if 'class="card' not in body and "hz-empty" not in body:
             at = m.start() + body.rfind("</section>")
-            src = src[:at] + "  " + EMPTY + "\n  " + src[at:]
+            src = src[:at] + "  " + (empty or EMPTY) + "\n  " + src[at:]
     return src, removed[::-1], kept_unknown
 
 
@@ -102,8 +103,17 @@ def main():
     a = ap.parse_args()
     today = (datetime.date.fromisoformat(a.today) if a.today
              else datetime.datetime.now(KST).date())
-    old = INDEX.read_text(encoding="utf-8")
-    new, removed, unknown = run(old, today)
+    rc = 0
+    # 한국어판 + 영어판(있으면). 영어판 뱃지도 같은 날짜 형식(2026.12.7 ~ 12.17, ~2026.12.31)으로 씁니다
+    for path, empty in ((INDEX, None), (ROOT / "en.html", EMPTY_EN)):
+        if path.exists():
+            rc |= process(path, today, a.check, empty)
+    return rc
+
+
+def process(path, today, check, empty):
+    old = path.read_text(encoding="utf-8")
+    new, removed, unknown = run(old, today, empty)
 
     # 검증 — 핫딜 블록 그대로, div 짝, 섹션 수 그대로
     blk = lambda t: t[t.find(P_START):t.find(P_END)] if P_START in t else ""
@@ -116,20 +126,20 @@ def main():
     if old.count("<section") != new.count("<section"):
         problems.append("섹션 수가 바뀜")
     if problems:
-        print("❌ 검증 실패 — 파일을 바꾸지 않았습니다:", "; ".join(problems))
+        print(f"❌ {path.name} 검증 실패 — 파일을 바꾸지 않았습니다:", "; ".join(problems))
         return 1
 
-    print(f"기준일 {today} · 내린 카드 {len(removed)}개 · 날짜를 읽을 수 없어 둔 카드 {unknown}개")
+    print(f"[{path.name}] 기준일 {today} · 내린 카드 {len(removed)}개 · 날짜를 읽을 수 없어 둔 카드 {unknown}개")
     for w, t, e in removed:
         print(f"  - {w} · {t} (종료 {e})")
-    if a.check or not removed:
-        if a.check:
+    if check or not removed:
+        if check:
             print("(--check: 파일은 바꾸지 않았습니다)")
         return 0
-    tmp = INDEX.with_suffix(".html.tmp")
+    tmp = path.with_suffix(".html.tmp")
     tmp.write_text(new, encoding="utf-8")
-    os.replace(tmp, INDEX)
-    print("저장: index.html")
+    os.replace(tmp, path)
+    print(f"저장: {path.name}")
     return 0
 
 

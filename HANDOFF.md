@@ -297,6 +297,14 @@ if(e)e.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'�
 - `핫딜섹션_시안.html` — 확정된 안1+안3 혼합안
 - `가격비교_시안.html` — 노출/제외 카드와 야간 검사 순서
 
+### (a-000) 🇺🇸 영어판 — **2026-12-15 (대표 지시: 외국인 직원용, 쿠팡도 똑같이)**
+- `en.html` (= https://hyetaekzone.pages.dev/en) · `hotdeal-en.html`. 한국어판 맨 위에 「🇰🇷 한국어 | 🇺🇸 English」 전환 버튼(HZ-LANG 블록, en_kit.put_lang).
+- 혜택 카드: 한국어판 중 외국인도 쓸 수 있는 것만 영어로 (야간 갱신 4-2단계). 카드마다 `<div class="ko">` 한글 이름, 맨 아래 「Korean words you will see」.
+- 쿠팡 칸·핫딜 페이지: `scripts/hotdeal.py` 가 한국어판을 만든 뒤 `scripts/en_kit.py` 로 화면 글자만 영어로 옮김 (상품 이름은 쿠팡이 한국어로만 줘서 그대로, 쿠팡 파트너스 고지 문장은 의무 문구라 한국어+영어). 번역 안 된 글자가 남으면 hotdeal.py 가 ⚠️ 로 알려 줌. 영어판이 실패해도 한국어판은 정상 생성.
+- 주제별 모음 영어 이름: `scripts/themes.json` 의 title_en·sub_en·why_en.
+- 기간 정리: `scripts/expire.py` 가 en.html 도 정리 (뱃지 날짜는 한국어판과 같은 숫자 형식).
+- 집계 page 이름: en, hoten.
+
 ### (a-00) 👀 오늘 방문자 수 — **2026-12-15**
 - 모든 페이지(혜택존·핫딜) 맨 아래 바닥글 밑에 작은 글씨 「👀 오늘 N명이 방문했어요」 (영어판 lang="en" 이면 "N visitors today"). 0명이면 안 보임.
 - 세는 법: 브라우저마다 한국 날짜 기준 하루 한 번 `uniq` 기록을 보냄 (localStorage `hz_uniq`). Worker `GET /today` 가 오늘 uniq 합계를 돌려줌 (60초 캐시). IP·기기 정보 없음. 같은 사람이 다른 기기·브라우저로 오면 따로 셈.

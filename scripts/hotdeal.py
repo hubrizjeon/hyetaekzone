@@ -24,6 +24,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import coupang as C  # noqa: E402
 import site_kit as K  # noqa: E402  공유 미리보기·보내기·홈 화면 추가·방문 집계
+import en_kit as EN  # noqa: E402  영어판 (en.html · hotdeal-en.html)
 
 ROOT = HERE.parent
 INDEX = ROOT / "index.html"
@@ -249,6 +250,7 @@ CSS = CSS_START + """
     color:var(--c);font-weight:800;text-decoration:none}
   .hd-themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
   .hd-themes b{width:100%;font-size:17px;color:var(--sub)}
+  """ + EN.LANG_CSS + """
   .hd-themes a{display:inline-flex;align-items:center;border:2px solid var(--c);color:var(--c);background:var(--card);
     font-weight:800;font-size:17px;padding:8px 14px;border-radius:999px;text-decoration:none}
   """ + CSS_END
@@ -766,6 +768,7 @@ def apply_index(src, block):
     t0 = src.index('<div class="toc">')
     ls = src.rfind("\n", 0, t0) + 1
     src = src[:ls] + "  " + REWARD_TOP + "\n" + src[ls:]
+    src = EN.put_lang(src, "ko")
 
     if P_START in src:
         s = src.rfind("\n", 0, src.index(P_START)) + 1
@@ -911,6 +914,27 @@ def main():
     page = build_page(new, picks, st, fb, now, tt)
     validate(old, new, page)
 
+    # 영어판 — 한국어판과 똑같은 쿠팡 칸을 영어로 (상품 이름은 한국어 그대로)
+    en_page = en_new = None
+    st_en = EN.stamp_en(now)
+    en_path = ROOT / EN.EN_INDEX
+    try:
+        en_page = EN.hot_page(page, GROUPS, tt, st, st_en, now, DATE_SCRIPT)
+        if en_path.exists():
+            en_new = EN.en_index(en_path.read_text(encoding="utf-8"), main_block(picks, st, fb, tt), GROUPS, tt,
+                                 st, st_en, now, CSS, CSS_START, CSS_END, P_START, P_END)
+        for label, txt in (("hotdeal-en.html", en_page), ("en.html", en_new)):
+            if txt is None:
+                continue
+            left = EN.leftovers(txt)
+            if left:
+                print(f"⚠️ {label} 번역 안 된 글자 {len(left)}곳: " + " / ".join(x[:30] for x in left[:8]))
+            if len(re.findall(r"<a\b", txt)) != txt.count("</a>"):
+                raise RuntimeError(f"{label} 링크 태그 짝이 맞지 않음")
+    except Exception as ex:  # noqa: BLE001 — 영어판이 실패해도 한국어판은 그대로 올린다
+        print(f"⚠️ 영어판 만들기 실패 — 영어판은 이전 그대로 둡니다: {ex}")
+        en_page = en_new = None
+
     print(f"쿠팡 가격 확인 시각: {st}")
     for e in errs:
         print(f"⚠️ {e}")
@@ -932,6 +956,10 @@ def main():
         return 0
     write(INDEX, new)
     write(PAGE, page)
+    if en_page:
+        write(ROOT / EN.EN_HOT, en_page)
+    if en_new:
+        write(en_path, en_new)
     my, pv, ad, tm = R.build(new)
     write(ROOT / "my.html", my)
     write(ROOT / "privacy.html", pv)

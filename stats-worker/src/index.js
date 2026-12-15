@@ -14,7 +14,7 @@ import { handleReward, syncOrders, expirePoints } from './reward.js';
 
 const ORIGINS = ['https://hyetaekzone.pages.dev', 'https://hubrizjeon.github.io', 'https://benefits.hubriz.io'];
 const TYPES = new Set(['visit', 'card', 'toc', 'source', 'share', 'home', 'buy', 'filter', 'sort', 'more', 'cat', 'search', 'rw', 'uniq']);   // uniq = 브라우저당 하루 1번 (오늘 방문자 수)
-const PAGES = new Set(['main', 'hotdeal']);
+const PAGES = new Set(['main', 'hotdeal', 'en', 'hoten']);   // en·hoten = 영어판
 
 const CP_HOST = 'https://api-gateway.coupang.com';
 const CP_BASE = '/v2/providers/affiliate_open_api/apis/openapi/v1';

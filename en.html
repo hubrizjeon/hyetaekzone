@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- HZ-META:START — scripts/site_kit.py 가 관리 -->
+<meta name="description" content="Daily deals you can use in Korea — health check-ups, groceries, coffee and Coupang hot deals, in big easy letters.">
+<meta name="theme-color" content="#e8622a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="돌봄플러스 혜택존">
+<meta property="og:title" content="Today’s money-saving deals · DolbomPlus Benefits">
+<meta property="og:description" content="Daily deals you can use in Korea — health check-ups, groceries, coffee and Coupang hot deals, in big easy letters.">
+<meta property="og:url" content="https://hyetaekzone.pages.dev/en.html">
+<meta property="og:image" content="https://hyetaekzone.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="혜택존">
+<!-- HZ-META:END -->
+
+<title>Today’s money-saving deals · DolbomPlus Benefits</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#ffffff; --bg2:#fff;
+    --card:#ffffff; --line:#d8ccbb;
+    --txt:#241c12; --sub:#5f5648; --mut:#8a7f6d;
+    --brand:#e8622a; --brand-d:#c94e1c;
+    --gov:#2563eb; --health:#16a34a; --family:#db2777;
+    --shop:#d97706; --beauty:#9333ea; --cafe:#0891b2;
+    --new:#dc2626; --new-d:#991b1b;
+    --badge-ok:#15803d; --badge-ok-bg:#dcfce7;
+    --badge-warn:#b91c1c; --badge-warn-bg:#fee2e2;
+    --badge-info:#1d4ed8; --badge-info-bg:#dbeafe;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#1a140d; --bg2:#241b12;
+    --card:#241b12; --line:#3a2c1d;
+    --txt:#f5ede2; --sub:#c9bdac; --mut:#9a8b76;
+    --badge-ok:#4ade80; --badge-ok-bg:#14321f;
+    --badge-warn:#fca5a5; --badge-warn-bg:#3a1616;
+    --badge-info:#93c5fd; --badge-info-bg:#152a45;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);
+    font-family:'Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+    font-size:18px;line-height:1.65;padding:0 0 60px;letter-spacing:-.2px}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header{text-align:center;padding:30px 16px 26px;background:linear-gradient(180deg,#fff5ee,#ffffff)}
+  :root[data-theme="dark"] header{background:linear-gradient(180deg,#2c2013,#1a140d)}
+  .brand{display:inline-block;background:var(--brand);color:#fff;font-weight:800;
+    font-size:16px;padding:7px 18px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:30px;font-weight:900;line-height:1.3}
+  h1 b{color:var(--brand)}
+  .date{margin-top:12px;font-size:18px;color:var(--sub);font-weight:700}
+  .hello{margin:16px auto 0;max-width:600px;font-size:18px;color:var(--sub)}
+  .toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 6px}
+  .toc a{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);
+    color:var(--txt);text-decoration:none;font-weight:800;font-size:16px;padding:11px 16px;border-radius:14px}
+  .toc a:active{background:#fff0e4}
+  .toc a.hot{border-color:var(--new);color:var(--new)}
+  section{margin-top:34px;scroll-margin-top:14px}
+  .cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .cat-emoji{font-size:34px;line-height:1}
+  .cat-title{font-size:24px;font-weight:900}
+  .cat-note{font-size:15px;color:var(--mut);margin-top:2px;font-weight:600}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:20px;
+    padding:20px;margin-bottom:16px;box-shadow:0 2px 14px #00000016}
+  .tagrow{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .where{font-size:16px;font-weight:900;color:#fff;padding:5px 13px;border-radius:10px;background:var(--brand)}
+  .g .where{background:var(--gov)} .h .where{background:var(--health)}
+  .f .where{background:var(--family)} .s .where{background:var(--shop)}
+  .b .where{background:var(--beauty)} .c .where{background:var(--cafe)}
+  .nw .where{background:var(--new)}
+  .newtag{font-size:14px;font-weight:900;color:#fff;background:var(--new);padding:4px 10px;border-radius:8px}
+  .what{font-size:23px;font-weight:900;line-height:1.35;margin-bottom:12px;color:var(--txt)}
+  .what .hi{color:var(--brand-d);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+  :root[data-theme="dark"] .what .hi{color:#ff8a5c}
+  .how{display:flex;gap:9px;font-size:17.5px;color:var(--sub);margin-bottom:8px;align-items:flex-start}
+  .how .ic{flex:0 0 auto;font-size:19px}
+  .how b{color:var(--txt)}
+  .badge{display:inline-block;font-size:15.5px;font-weight:800;padding:6px 13px;border-radius:10px;margin-top:6px}
+  .badge.ok{background:var(--badge-ok-bg);color:var(--badge-ok)}
+  .badge.warn{background:var(--badge-warn-bg);color:var(--badge-warn)}
+  .badge.info{background:var(--badge-info-bg);color:var(--badge-info)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;
+    width:100%;background:var(--brand);color:#fff;text-decoration:none;
+    font-size:20px;font-weight:900;padding:16px;border-radius:15px;
+    box-shadow:0 4px 0 var(--brand-d);transition:.05s}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+  .btn:focus-visible{outline:3px solid #000;outline-offset:2px}
+  .g .btn{background:var(--gov);box-shadow:0 4px 0 #1e40af}
+  .h .btn{background:var(--health);box-shadow:0 4px 0 #15803d}
+  .f .btn{background:var(--family);box-shadow:0 4px 0 #9d174d}
+  .s .btn{background:var(--shop);box-shadow:0 4px 0 #b45309}
+  .b .btn{background:var(--beauty);box-shadow:0 4px 0 #6b21a8}
+  .c .btn{background:var(--cafe);box-shadow:0 4px 0 #0e7490}
+  .nw .btn{background:var(--new);box-shadow:0 4px 0 var(--new-d)}
+  .btn .arr{font-size:22px}
+  #new{background:#fff5f5;border:3px solid #fecaca;border-radius:22px;padding:20px 18px 8px;margin-top:26px}
+  :root[data-theme="dark"] #new{background:#2a1414;border-color:#5a2020}
+  .tips{margin-top:40px;background:#fff7ed;border:2px solid #fed7aa;border-radius:20px;padding:22px}
+  :root[data-theme="dark"] .tips{background:#2c2013;border-color:#5a3f22}
+  .tips h2{font-size:22px;font-weight:900;margin-bottom:14px;color:var(--brand-d)}
+  :root[data-theme="dark"] .tips h2{color:#ff8a5c}
+  .tip{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid #fde3c6;font-size:18px;color:var(--sub)}
+  :root[data-theme="dark"] .tip{border-color:#4a3620}
+  .tip:last-child{border:0}
+  .tip .n{flex:0 0 36px;height:36px;background:var(--brand);color:#fff;font-weight:900;
+    border-radius:11px;display:grid;place-items:center;font-size:19px}
+  .tip b{color:var(--txt)}
+  .sources{margin-top:26px;font-size:14px;color:var(--mut);line-height:1.9}
+  .sources h3{font-size:16px;color:var(--sub);margin-bottom:8px;font-weight:800}
+  .sources a{color:var(--mut)}
+  footer{margin-top:26px;text-align:center;font-size:14px;color:var(--mut);line-height:1.7}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+  /* HOTDEAL-CSS:START */
+  .hd-rule{border:0;border-top:6px solid var(--line);margin:52px 0 0}
+  .hd-rule-label{text-align:center;margin-top:-16px}
+  .hd-rule-label span{background:var(--bg);color:var(--mut);font-size:15px;font-weight:800;padding:0 12px}
+  #hotdeal{margin-top:24px}
+  .hd-notice{background:#f7f5f2;border:2px solid var(--line);border-radius:16px;
+    padding:16px 18px;font-size:18px;color:var(--sub);line-height:1.7;margin-bottom:16px}
+  .hd-notice b{color:var(--txt)}
+  :root[data-theme="dark"] .hd-notice{background:#241b12}
+  .card.ad{border:2px dashed #e5b9c4;box-shadow:none}
+  .ad .where{background:#57534e}
+  .adtag{font-size:14px;font-weight:900;color:#fff;background:#9ca3af;padding:4px 10px;border-radius:8px}
+  .gbtag{font-size:14px;font-weight:900;color:#fff;background:#e11d48;padding:4px 10px;border-radius:8px}
+  .hd-img{display:block;width:100%;max-height:240px;object-fit:contain;background:#fff;border-radius:12px;margin:2px 0 12px}
+  .ad .what{font-size:21px}
+  .ad .how small{font-size:15px;color:var(--mut)}
+  .ad .btn{background:#e11d48;box-shadow:0 4px 0 #9f1239}
+  .hd-more{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;width:100%;
+    border:3px solid #e11d48;color:#e11d48;background:var(--card);text-decoration:none;cursor:pointer;
+    font-family:inherit;font-size:20px;font-weight:900;padding:15px;border-radius:15px}
+  .hd-back{display:inline-block;margin:18px 0 8px;font-size:18px;font-weight:800;color:var(--sub);text-decoration:none}
+  .hd-stamp{font-size:15px;color:var(--mut);margin:0 0 4px}
+  .hd-cats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+  .hd-cats b,.hd-row b{width:100%;font-size:17px;color:var(--sub)}
+  .hd-cats a,.hd-filter a,.hd-sort a{display:inline-flex;align-items:center;background:var(--card);border:2px solid var(--line);
+    color:var(--txt);text-decoration:none;font-weight:800;font-size:16px;padding:9px 13px;border-radius:13px}
+  .hd-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .hd-filter a.on,.hd-sort a.on{background:#e11d48;border-color:#e11d48;color:#fff}
+  .hd-count{font-size:17px;font-weight:800;color:var(--sub);margin:14px 0 10px;padding-top:12px;border-top:2px solid var(--line)}
+  #hd-list [hidden],.hd-more[hidden]{display:none!important}
+  .hd-search{background:var(--card);border:2px solid #e11d48;border-radius:16px;padding:14px 14px 12px;margin:14px 0 6px}
+  .hd-search label{display:block;font-size:18px;font-weight:900;color:var(--txt);margin:0 0 8px}
+  .hd-sbox{display:flex;gap:8px}
+  .hd-sbox input{flex:1;min-width:0;font-family:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--line);
+    border-radius:12px;background:var(--bg);color:var(--txt)}
+  .hd-sbox input:focus{outline:3px solid #fda4af;border-color:#e11d48}
+  .hd-sbox button{flex:none;font-family:inherit;font-size:19px;font-weight:900;color:#fff;background:#e11d48;border:0;
+    border-radius:12px;padding:0 20px;cursor:pointer;box-shadow:0 3px 0 #9f1239}
+  .hd-search small{display:block;font-size:14px;color:var(--mut);margin-top:8px}
+  #hd-sres{margin:14px 0 8px}
+  .hd-shead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:19px;font-weight:900;margin:0 0 10px}
+  .hd-shead button{margin-left:auto;font-family:inherit;font-size:16px;font-weight:800;color:var(--sub);background:var(--card);
+    border:2px solid var(--line);border-radius:11px;padding:7px 12px;cursor:pointer}
+  .hd-smsg{font-size:18px;color:var(--sub);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+  #hd-sres[hidden]{display:none!important}
+  :root{--rw-pend:#b45309;--rw-pend-bg:#fef3c7;--rw-bar:#fffbea;--rw-bar-line:#f2d36b}
+  :root[data-theme="dark"]{--rw-pend:#fcd34d;--rw-pend-bg:#3a2a0a;--rw-bar:#2a2410;--rw-bar-line:#6b5a1a}
+  .hz-rw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--rw-bar);border:2px solid var(--rw-bar-line);
+    border-radius:16px;padding:14px 16px;margin:0 0 14px}
+  .hz-rw[hidden]{display:none!important}
+  .hz-rw-t{flex:1 1 230px;font-size:18px;font-weight:700;color:var(--txt)}
+  .hz-rw-b{flex:none;background:#FEE500;color:#191600;font-weight:900;font-size:17px;text-decoration:none;padding:11px 16px;border-radius:12px}
+  .rw-kakao{display:flex;align-items:center;justify-content:center;gap:10px;background:#FEE500;color:rgba(0,0,0,.85);
+    font-size:21px;font-weight:900;padding:17px;border-radius:14px;text-decoration:none;margin-top:16px}
+  .rw-steps{margin:12px 0 0 22px;font-size:18px;color:var(--sub)}
+  .rw-steps li{margin:4px 0}
+  .rw-fine{font-size:15px;color:var(--mut);margin-top:12px}
+  .rw-fine a{color:inherit}
+  .rw-hello{font-size:24px;font-weight:900;margin:8px 0 0;text-wrap:balance}
+  .rw-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .rw-tile{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+  .rw-tile small{display:block;font-size:16px;font-weight:900;color:var(--sub)}
+  .rw-tile b{display:block;font-size:30px;font-weight:900;line-height:1.3;font-variant-numeric:tabular-nums}
+  .rw-tile span{display:block;font-size:14px;color:var(--mut);line-height:1.4}
+  .rw-tile.done b{color:var(--badge-ok)}
+  .rw-tile.pend b{color:var(--rw-pend)}
+  .rw-h3{font-size:19px;font-weight:900;margin:22px 0 4px}
+  .rw-row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-top:2px solid var(--line)}
+  .rw-row .nm{font-size:18px;font-weight:800;line-height:1.45}
+  .rw-row .pt{font-size:20px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+  .rw-row .meta{font-size:15px;color:var(--sub)}
+  .rw-row .side{text-align:right}
+  .rw-row .side small{display:block;font-size:13px;color:var(--mut)}
+  .rw-row.done .pt{color:var(--badge-ok)}
+  .rw-row.pending .pt{color:var(--rw-pend)}
+  .rw-row.canceled .pt{color:var(--mut);text-decoration:line-through}
+  .rw-pill{display:inline-block;font-size:14px;font-weight:900;padding:3px 9px;border-radius:8px}
+  .rw-pill.done{background:var(--badge-ok-bg);color:var(--badge-ok)}
+  .rw-pill.pending{background:var(--rw-pend-bg);color:var(--rw-pend)}
+  .rw-pill.canceled{background:var(--badge-warn-bg);color:var(--badge-warn)}
+  .rw-empty{font-size:18px;color:var(--sub);padding:16px 0;border-top:2px solid var(--line)}
+  .rw-empty .hd-more{margin-top:12px}
+  .rw-sync{font-size:15px;color:var(--mut);margin-top:12px}
+  .rw-acts{display:flex;gap:10px;justify-content:center;margin-top:26px}
+  .rw-acts button{font-family:inherit;font-size:16px;font-weight:800;color:var(--sub);background:var(--card);
+    border:2px solid var(--line);border-radius:11px;padding:9px 14px;cursor:pointer}
+  .rw-form{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}
+  .rw-form label{display:grid;gap:6px;font-size:17px;font-weight:800;color:var(--sub)}
+  .rw-form input:not([type=checkbox]),.rw-form select{width:100%;min-width:0;font-family:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;
+    background:var(--bg);color:var(--txt)}
+  .rw-form .rw-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.5}
+  .rw-form .rw-check input{width:22px;height:22px;flex:none;margin-top:2px}
+  .rw-go{font-family:inherit;font-size:20px;font-weight:900;color:#fff;background:#15803d;border:0;border-radius:14px;padding:16px;cursor:pointer}
+  .rw-go:disabled{opacity:.6}
+  .rw-cash-msg{font-size:18px;font-weight:700;color:var(--txt);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+  .rw-prog{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+  .rw-prog i{display:block;height:100%;background:var(--badge-ok)}
+  .rw-rules{margin-left:22px;font-size:16px;color:var(--sub)}
+  .rw-rules li{margin:5px 0}
+  .rw-adm{font-size:16px;font-weight:800;color:var(--sub);padding:9px 14px;border:2px solid var(--line);border-radius:11px;text-decoration:none}
+    .rw-rrn{min-inline-size:0;min-width:0;border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;margin:0}
+  .rw-rrn[hidden]{display:none!important}
+  .rw-rrn legend{font-size:17px;font-weight:800;color:var(--sub);padding:0 6px}
+  .rw-rrn legend small{font-size:13px;color:var(--mut);font-weight:700}
+  .rw-rrn-row{display:flex;align-items:center;gap:8px}
+  .rw-rrn-row input{flex:1;width:0;min-width:0;font-family:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;
+    background:var(--bg);color:var(--txt);letter-spacing:.08em}
+  .rw-rrn p{margin:0;font-size:14px;color:var(--mut);line-height:1.55}
+    .rw-news{list-style:none;margin:12px 0 0;padding:12px 14px;border:2px solid #93c5fd;border-radius:14px;background:var(--badge-info-bg);display:grid;gap:6px}
+  .rw-news[hidden]{display:none!important}
+  .rw-news li{font-size:16px;font-weight:700;color:var(--txt);line-height:1.5}
+  .rw-soon{font-size:16px;font-weight:800;color:var(--badge-warn);background:var(--badge-warn-bg);border-radius:12px;padding:10px 14px;margin-top:10px}
+  .rw-tax{margin:0;font-size:16px;font-weight:800;color:var(--rw-pend);background:var(--rw-pend-bg);border-radius:10px;padding:10px 12px}
+  .rw-agree{display:grid;gap:12px}
+  .rw-agree p{margin:0;font-size:17px;color:var(--sub)}
+  .rw-agree .rw-check{display:flex;gap:10px;align-items:flex-start;font-size:17px;font-weight:700;line-height:1.5}
+  .rw-agree .rw-check input{width:24px;height:24px;flex:none;margin-top:2px}
+  .rw-agree a{color:inherit}
+    .hz-top{display:grid;gap:12px;background:var(--rw-bar);border:2px solid var(--rw-bar-line);border-radius:18px;padding:16px 16px 14px;margin:18px 0 6px;box-shadow:0 3px 14px #00000012}
+  .hz-top[hidden],.hz-top [hidden],.hz-dim[hidden],.hz-sheet[hidden]{display:none!important}
+  .hz-top #hz-top-out,.hz-top #hz-top-in{display:grid;gap:12px}
+  .hz-top .t{font-size:21px;font-weight:900;line-height:1.35;color:var(--txt)}
+  .hz-top .s{font-size:17px;color:var(--sub);line-height:1.5}
+  .hz-top .s b{color:var(--rw-pend)}
+  .hz-top .bonus{font-size:18px;font-weight:900;color:#be123c;background:#fff1f2;border-radius:12px;padding:9px 12px}
+  :root[data-theme="dark"] .hz-top .bonus{background:#3a1520;color:#fda4af}
+  .hz-k{display:flex;align-items:center;justify-content:center;gap:9px;background:#FEE500;color:rgba(0,0,0,.85);font-size:20px;font-weight:900;padding:15px;border-radius:14px;text-decoration:none}
+  .hz-k:focus-visible,.hz-o:focus-visible,.hz-sheet .later:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+  .hz-top .row{display:flex;gap:10px}
+  .hz-top .tile{flex:1;background:var(--card);border:2px solid var(--rw-bar-line);border-radius:14px;padding:10px 12px}
+  .hz-top .tile small{display:block;font-size:14px;font-weight:800;color:var(--sub)}
+  .hz-top .tile b{font-size:25px;font-weight:900;font-variant-numeric:tabular-nums}
+  .hz-top .tile.g b{color:var(--badge-ok)}.hz-top .tile.o b{color:var(--rw-pend)}
+  .hz-o{display:flex;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--line);color:var(--txt);font-size:18px;font-weight:900;padding:12px;border-radius:14px;text-decoration:none}
+  .hz-dim{position:fixed;inset:0;background:#1a140dcc;z-index:60}
+  .hz-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-width:720px;margin:0 auto;background:var(--card);color:var(--txt);border-radius:24px 24px 0 0;
+    padding:22px 20px calc(22px + env(safe-area-inset-bottom));display:grid;gap:14px;box-shadow:0 -8px 30px #0005;max-height:90vh;overflow:auto}
+  .hz-sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:-8px auto 2px}
+  .hz-sheet h2{margin:0;font-size:25px;line-height:1.3;text-align:center}
+  .hz-sheet p{margin:0;text-align:center;font-size:17px;color:var(--sub)}
+  .hz-sheet ol{list-style:none;margin:4px 0;padding:0;display:grid;gap:10px}
+  .hz-sheet li{display:flex;align-items:center;gap:12px;background:var(--rw-bar);border-radius:14px;padding:12px 14px;font-size:18px;font-weight:800}
+  .hz-sheet li span{flex:none;width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;border:2px solid var(--rw-bar-line)}
+  .hz-sheet li em{font-style:normal;color:#be123c}
+  .hz-sheet .later{font-family:inherit;background:none;border:0;text-align:center;font-size:17px;color:var(--mut);font-weight:700;padding:6px;cursor:pointer}
+  .rw-bonus{margin:10px 0 0;font-size:18px;font-weight:900;color:#be123c;background:#fff1f2;border-radius:12px;padding:10px 12px}
+  :root[data-theme="dark"] .rw-bonus{background:#3a1520;color:#fda4af}
+  .rw-bonus[hidden]{display:none!important}
+    .rw-doc h3{font-size:19px;margin:18px 0 4px}
+  .rw-doc ul{margin-left:22px;color:var(--sub)}
+  /* 이번 주 주제별 모음 */
+  .tm-wrap{margin:8px 0 26px}
+  .tm-title{font-size:23px;font-weight:900;margin:6px 0 4px}
+  .tm-chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}
+  .tm-chips a{display:block;text-align:center;font-weight:800;font-size:18px;padding:14px 8px;border-radius:14px;
+    border:3px solid var(--c);color:var(--c);text-decoration:none;background:var(--card)}
+  .tm-sec{margin-top:26px;border-top:5px solid var(--c);padding-top:14px;scroll-margin-top:12px}
+  .tm-head{display:flex;gap:12px;align-items:center}
+  .tm-emoji{font-size:32px}
+  .tm-name{font-size:23px;font-weight:900;color:var(--c)}
+  .tm-sub{font-size:15px;color:var(--mut);font-weight:600}
+  .tm-why{font-size:17px;color:var(--sub);margin:8px 0 12px}
+  .tm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tm-card{display:flex;flex-direction:column;border:2px dashed #e5b9c4;border-radius:14px;padding:10px;
+    background:var(--card);color:var(--txt);text-decoration:none}
+  .tm-card img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+  .tm-pn{font-size:16px;line-height:1.4;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+  .tm-pp{font-size:21px;font-weight:900;margin-top:4px}
+  .tm-ps{font-size:14px;color:var(--mut)}
+  .tm-pb{margin-top:8px;text-align:center;background:#e11d48;color:#fff;font-weight:800;font-size:16px;
+    border-radius:10px;padding:10px 4px}
+  .tm-more{display:block;text-align:center;margin-top:12px;padding:14px;border-radius:12px;border:2px solid var(--c);
+    color:var(--c);font-weight:800;text-decoration:none}
+  .hd-themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+  .hd-themes b{width:100%;font-size:17px;color:var(--sub)}
+  
+  .hz-lang{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}
+  .hz-lang a{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;
+    color:var(--sub);text-decoration:none;background:var(--card)}
+  .hz-lang a[aria-current]{border-color:var(--brand);color:var(--brand)}
+  .hd-themes a{display:inline-flex;align-items:center;border:2px solid var(--c);color:var(--c);background:var(--card);
+    font-weight:800;font-size:17px;padding:8px 14px;border-radius:999px;text-decoration:none}
+  /* HOTDEAL-CSS:END */
+  /* HZ-KIT-CSS:START */
+  .hz-tools{display:flex;gap:10px;margin:14px 0 4px}
+  .hz-tools button,.hz-share-end button,.hz-close{font-family:inherit;font-weight:900;cursor:pointer;border-radius:14px}
+  .hz-tools button{flex:1;font-size:17px;padding:14px 8px;border:2px solid var(--line);background:var(--card);color:var(--txt)}
+  .hz-tools .hz-share,.hz-share-end .hz-share{background:var(--brand);border:2px solid var(--brand);color:#fff}
+  .hz-guide{margin:12px 0 4px;border:2px solid #fed7aa;background:#fff7ed;border-radius:16px;padding:16px 18px;font-size:18px;color:var(--sub)}
+  .hz-guide b{color:var(--txt)}
+  .hz-guide ol{margin:10px 0 14px 24px}
+  .hz-guide li{margin:8px 0}
+  :root[data-theme="dark"] .hz-guide{background:#2c2013;border-color:#5a3f22}
+  .hz-close{font-size:16px;padding:10px 18px;border:2px solid var(--line);background:var(--card);color:var(--txt)}
+  .hz-share-end{margin-top:30px;text-align:center;font-size:18px;color:var(--sub)}
+  .hz-share-end button{width:100%;margin-top:10px;font-size:19px;padding:16px}
+  .hz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#241c12;color:#fff;
+    padding:14px 18px;border-radius:14px;font-size:17px;font-weight:700;z-index:50;width:max-content;max-width:90%;text-align:center}
+  .hz-tools[hidden],.hz-guide[hidden],.hz-share-end[hidden],.hz-tools [hidden]{display:none!important}
+  /* HZ-KIT-CSS:END */
+</style>
+<style>
+  .ko{font-size:16px;color:var(--mut);margin:2px 0 8px}
+  .gl{font-size:18px;margin:8px 0}.gl b{display:inline-block;min-width:92px}.gl span{color:var(--mut);font-size:15px;margin-right:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">💙 HUBRIZ DolbomPlus Benefits</div>
+    <h1>Today’s <b>money-saving deals</b></h1>
+    <div class="date" id="today">Wednesday, December 16, 2026</div>
+    <p class="hello">Thank you for your hard work today. We collect deals you can actually use in Korea — from free health check-ups to coffee and groceries — in big, easy letters. <b>Just tap a button</b> to open it.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HZ-LANG:START — scripts/en_kit.py 가 관리 (한국어 ↔ English) -->
+  <div class="hz-lang"><a href="./" lang="ko">🇰🇷 한국어</a><a href="en.html" aria-current="page" lang="en">🇺🇸 English</a></div>
+  <!-- HZ-LANG:END -->
+  <div class="toc">
+    <a class="hot" href="#new">🆕 New</a>
+    <a class="hot" href="hotdeal-en.html">🔥 Hot deals</a>
+    <a href="#gov">🏛️ Support</a>
+    <a href="#shop">🛒 Groceries</a>
+    <a href="#cafe">☕ Coffee &amp; beauty</a>
+  </div>
+
+  <section id="new">
+    <div class="cat-head"><span class="cat-emoji">🆕</span><div><div class="cat-title">What's new today</div><div class="cat-note">As of Wed, Dec 16 · started recently or ending soon</div></div></div>
+    <div class="card nw">
+      <div class="tagrow"><span class="where">MUSINSA</span><span class="newtag">Ends tomorrow</span></div>
+      <div class="what">Winter clothes &amp; shoes <span class="hi">year-end big sale</span></div><div class="how"><span class="ic">👉</span><span>Brand-by-brand year-end prices. Discount differs by item — check in the app</span></div><div class="how"><span class="ic">⏰</span><span><b>Until Thu, Dec 17</b> only</span></div><div class="ko">🇰🇷 무신사</div>
+      <span class="badge warn">2026.12.7 ~ 12.17 · ends tomorrow</span>
+      <a class="btn" href="https://www.musinsa.com/content/1577596708240677129" target="_blank" rel="noopener">See the sale <span class="arr">→</span></a>
+    </div>
+    <div class="card nw">
+      <div class="tagrow"><span class="where">Digital Onnuri Gift Certificate</span><span class="newtag">Year-end special</span></div>
+      <div class="what">Traditional-market vouchers <span class="hi">10% off</span> (usually 7%)</div><div class="how"><span class="ic">👉</span><span>Buy in the Digital Onnuri app — the discount applies automatically</span></div><div class="how"><span class="ic">💰</span><span>Special limit: <b>₩1,000,000 per person</b></span></div><div class="how"><span class="ic">⚠️</span><span>Ends early if the budget runs out. <b>The app may require Korean phone verification in your own name</b> — check before you plan on it</span></div><div class="ko">🇰🇷 디지털 온누리상품권</div>
+      <span class="badge ok">2026.12.10 ~ 12.31 · may end early</span>
+      <a class="btn" href="https://news.mtn.co.kr/article/2026120816344712858" target="_blank" rel="noopener">Read the details <span class="arr">→</span></a>
+    </div>
+    <div class="card nw">
+      <div class="tagrow"><span class="where">Paris Baguette</span><span class="newtag">Pre-order closing soon</span></div>
+      <div class="what">Christmas cake <span class="hi">pre-order discount</span></div><div class="how"><span class="ic">👉</span><span>Order in the app or KakaoTalk. Discount rate depends on the channel</span></div><div class="how"><span class="ic">📅</span><span>Pre-order <b>until Sat, Dec 19</b></span></div><div class="ko">🇰🇷 파리바게뜨</div>
+      <span class="badge info">Pre-order ~2026.12.19 · check the rate in the app</span>
+      <a class="btn" href="https://www.paris.co.kr" target="_blank" rel="noopener">Open Paris Baguette <span class="arr">→</span></a>
+    </div>
+    <div class="card nw">
+      <div class="tagrow"><span class="where">Twosome Place</span><span class="newtag">Pre-order closing soon</span></div>
+      <div class="what">Holiday cake <span class="hi">up to ₩9,000 off</span></div><div class="how"><span class="ic">👉</span><span>Pre-order one of 12 cakes in the Twosome Heart app with member coupons</span></div><div class="how"><span class="ic">📅</span><span>Pre-order <b>until Sun, Dec 20</b></span></div><div class="ko">🇰🇷 투썸플레이스</div>
+      <span class="badge ok">2026.11.19 ~ 12.20</span>
+      <a class="btn" href="https://www.specialtimes.co.kr/news/articleView.html?idxno=487421" target="_blank" rel="noopener">See pre-order info <span class="arr">→</span></a>
+    </div>
+  </section>
+  <section id="gov">
+    <div class="cat-head"><span class="cat-emoji">🏛️</span><div><div class="cat-title">1. Government &amp; health support</div><div class="cat-note">Only programs that foreign residents can also use</div></div></div>
+    <div class="card g">
+      <div class="tagrow"><span class="where">National Health Screening</span></div>
+      <div class="what">Free health check-up <span class="hi">until Dec 31</span></div><div class="how"><span class="ic">👉</span><span>If you have <b>Korean National Health Insurance</b> (through work or as a local subscriber), you are included like Korean members</span></div><div class="how"><span class="ic">🎂</span><span>This year: people born in an <b>even-numbered year</b></span></div><div class="how"><span class="ic">📞</span><span>Check eligibility: NHIS <b>1577-1000</b> or The건강보험 app</span></div><div class="ko">🇰🇷 국가건강검진</div>
+      <span class="badge ok">~2026.12.31</span>
+      <a class="btn" href="https://www.nhis.or.kr" target="_blank" rel="noopener">Check eligibility <span class="arr">→</span></a>
+    </div>
+    <div class="card g">
+      <div class="tagrow"><span class="where">Free flu shot</span></div>
+      <div class="what">Age 65+ <span class="hi">free flu vaccine</span></div><div class="how"><span class="ic">👉</span><span>Born <b>on or before Dec 31, 1961</b>. Any designated clinic or public health center nationwide</span></div><div class="how"><span class="ic">🛂</span><span>Registered foreign residents: <b>please confirm</b> with the clinic or call <b>1339</b> before you go</span></div><div class="ko">🇰🇷 독감 무료 예방접종</div>
+      <span class="badge ok">~2027.4.30</span>
+      <a class="btn" href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=134&amp;menuLv=1" target="_blank" rel="noopener">Find a clinic <span class="arr">→</span></a>
+    </div>
+  </section>
+  <section id="shop">
+    <div class="cat-head"><span class="cat-emoji">🛒</span><div><div class="cat-title">2. Groceries &amp; daily life</div><div class="cat-note">Small savings that add up</div></div></div>
+    <div class="card s">
+      <div class="tagrow"><span class="where">Convenience stores</span></div>
+      <div class="what">GS25 · CU · 7-Eleven <span class="hi">1+1 and 2+1 deals</span></div><div class="how"><span class="ic">👉</span><span><b>1+1</b> = buy one, get one free. <b>2+1</b> = buy two, get one free</span></div><div class="how"><span class="ic">📱</span><span>Look for the yellow or red tags on the shelf</span></div><div class="ko">🇰🇷 편의점 1+1</div>
+      <span class="badge info">All of December · check in each app</span>
+      <a class="btn" href="https://pyony.com/brands/seven/?event_type=2" target="_blank" rel="noopener">See deal lists <span class="arr">→</span></a>
+    </div>
+    <div class="card s">
+      <div class="tagrow"><span class="where">Daiso</span></div>
+      <div class="what">Hand warmers, pain patches, cleaning items <span class="hi">mostly under ₩5,000</span></div><div class="how"><span class="ic">👉</span><span>Hot packs, wrist supports, kitchen and cleaning supplies</span></div><div class="how"><span class="ic">🎄</span><span>Christmas decorations and small gifts ₩1,000–5,000</span></div><div class="ko">🇰🇷 다이소</div>
+      <span class="badge info">Always · check stock in the app</span>
+      <a class="btn" href="https://www.daisomall.co.kr" target="_blank" rel="noopener">Open Daiso Mall <span class="arr">→</span></a>
+    </div>
+  </section>
+  <section id="cafe">
+    <div class="cat-head"><span class="cat-emoji">☕</span><div><div class="cat-title">3. Coffee, food &amp; beauty</div><div class="cat-note"></div></div></div>
+    <div class="card c">
+      <div class="tagrow"><span class="where">Twosome Place</span></div>
+      <div class="what">Pay <span class="hi">up to 50%</span> with Hyundai Card M Points</div><div class="how"><span class="ic">👉</span><span>Only if you have a Hyundai Card with M Points</span></div><div class="how"><span class="ic">📱</span><span>Up to 60% when ordering in the Twosome Heart app</span></div><div class="ko">🇰🇷 투썸플레이스</div>
+      <span class="badge ok">~2026.12.31</span>
+      <a class="btn" href="https://isplus.com/article/view/isp202611200119" target="_blank" rel="noopener">See details <span class="arr">→</span></a>
+    </div>
+    <div class="card c">
+      <div class="tagrow"><span class="where">Starbucks</span></div>
+      <div class="what">Winter e-Frequency <span class="hi">gift after 17 drinks</span></div><div class="how"><span class="ic">👉</span><span>Collect stickers in the Starbucks app with each drink</span></div><div class="how"><span class="ic">💡</span><span>Not a discount — only worth it if you already go often</span></div><div class="ko">🇰🇷 스타벅스</div>
+      <span class="badge ok">~2026.12.31</span>
+      <a class="btn" href="https://biz.newdaily.co.kr/site/data/html/2026/10/21/2026102100062.html" target="_blank" rel="noopener">Read about it <span class="arr">→</span></a>
+    </div>
+    <div class="card b">
+      <div class="tagrow"><span class="where">Olive Young</span></div>
+      <div class="what">Daily special <span class="hi">today’s deal (오특)</span></div><div class="how"><span class="ic">👉</span><span>A different item goes on sale every morning in the app</span></div><div class="how"><span class="ic">🕐</span><span>“오늘드림” = delivery within 3 hours</span></div><div class="ko">🇰🇷 올리브영</div>
+      <span class="badge info">Changes daily</span>
+      <a class="btn" href="https://m.oliveyoung.co.kr/m/mtn?menu=todaySpecial" target="_blank" rel="noopener">See today’s deal <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <!-- PARTNERS:START — scripts/hotdeal.py 가 만듭니다. 손으로 고치지 마세요 (야간 갱신도 건드리지 않음) -->
+  <hr class="hd-rule">
+  <div class="hd-rule-label"><span>Affiliate ads below</span></div>
+  <section id="hotdeal">
+    <div class="cat-head">
+      <span class="cat-emoji">🔥</span>
+      <div>
+        <div class="cat-title">Today’s hot deals</div>
+        <div class="cat-note">Coupang Gold Box & popular items · affiliate links · as of Dec 15, 9:22 PM</div>
+      </div>
+    </div>
+    <div class="hd-notice">
+      <b>This section contains affiliate links.</b><br>
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>(As a Coupang Partners affiliate, we receive a small commission.)<br>
+      Your price stays the same.<br>
+      Prices change often — please check the final price on Coupang.
+    </div>
+    <div class="hz-rw" id="hz-rw" hidden>
+      <div class="hz-rw-t" id="hz-rw-t">🪙 Log in with Kakao and earn points when you buy · <b>cash out from 10,000 P</b></div>
+      <a class="hz-rw-b" id="hz-rw-b" href="my.html">Start with Kakao</a>
+    </div>
+    <form class="hd-search" id="hd-mf" action="hotdeal.html" method="get" role="search">
+      <label for="hd-mf-q">🔎 Search Coupang</label>
+      <div class="hd-sbox"><input id="hd-mf-q" name="q" type="search" maxlength="40" autocomplete="off" enterkeyhint="search"
+        placeholder="e.g. 물티슈 (wet wipes), 기저귀 (diapers)"><button type="submit">Search</button></div>
+      <small>Shows Coupang products as affiliate links (ad). Korean words work best.</small>
+    </form>
+    <div class="card ad" data-g="beauty" data-p="13560" data-o="0" data-gb="1">
+      <div class="tagrow"><span class="where">Beauty</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
+      <img class="hd-img" src="https://image2.coupangcdn.com/image/retail/images/583602593894802-45254724-874e-4d28-ba8c-255c7d3ac7f1.jpg" alt="헤드앤숄더 두피 토탈 솔루션 샴푸 쿨 멘솔" loading="lazy">
+      <div class="what">헤드앤숄더 두피 토탈 솔루션 샴푸 쿨 멘솔</div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩13,560</b> <small>(checked Dec 15, 9:22 PM)</small></span></div>
+      <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
+      <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
+      <span class="badge info">Prices change often · check on Coupang</span>
+      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=6499998087&amp;itemId=1034338771&amp;vendorItemId=5485477876&amp;traceid=V0-143-94c60a2d8ad6b093&amp;pt=0&amp;slot=1" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
+    </div>
+    <div class="card ad" data-g="life" data-p="57350" data-o="1" data-gb="1">
+      <div class="tagrow"><span class="where">Household</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
+      <img class="hd-img" src="https://image2.coupangcdn.com/image/retail/images/123281994432357-256a76d9-769f-417c-a295-f55064ee62a1.jpg" alt="질레트 정품 프로쉴드 옐로우 매뉴얼 면도기 핸들1입 + 면도날12입" loading="lazy">
+      <div class="what">질레트 정품 프로쉴드 옐로우 매뉴얼 면도기 핸들1입 + 면도날12입</div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩57,350</b> <small>(checked Dec 15, 9:22 PM)</small></span></div>
+      <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
+      <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
+      <span class="badge info">Prices change often · check on Coupang</span>
+      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=9604526234&amp;itemId=22728784868&amp;vendorItemId=89764135918&amp;traceid=V0-143-c94907900e39a666&amp;pt=0&amp;slot=2" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
+    </div>
+    <div class="card ad" data-g="food" data-p="12900" data-o="3" data-gb="1">
+      <div class="tagrow"><span class="where">Food</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
+      <img class="hd-img" src="https://image6.coupangcdn.com/image/retail/images/80870368036782-dc973a90-7102-44fc-9689-b902862ddd29.jpg" alt="나랑드사이다 제로" loading="lazy">
+      <div class="what">나랑드사이다 제로</div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩12,900</b> <small>(checked Dec 15, 9:22 PM)</small></span></div>
+      <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
+      <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
+      <span class="badge info">Prices change often · check on Coupang</span>
+      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=7447842898&amp;itemId=19382112694&amp;vendorItemId=73436003598&amp;traceid=V0-143-fae84f60ea5ba78b&amp;pt=0&amp;slot=4" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
+    </div>
+    <div class="hd-themes"><b>This week’s picks by theme</b>
+      <a href="hotdeal-en.html#t-warm" style="--c:#dc2626">🔥 Stay warm this winter</a>
+      <a href="hotdeal-en.html#t-gift" style="--c:#db2777">🎁 Year-end gifts ₩10,000–20,000</a>
+      <a href="hotdeal-en.html#t-daily" style="--c:#d97706">🧽 Everyday supplies</a>
+      <a href="hotdeal-en.html#t-health" style="--c:#16a34a">💊 Take care of your body</a>
+    </div>
+    <div class="hd-cats"><b>Browse by category</b>
+      <a href="hotdeal-en.html#g-gb">🔥 Gold Box deals 25</a>
+      <a href="hotdeal-en.html#g-life">🧻 Household 41</a>
+      <a href="hotdeal-en.html#g-food">🍚 Food 36</a>
+      <a href="hotdeal-en.html#g-kitchen">🍳 Kitchen 18</a>
+      <a href="hotdeal-en.html#g-beauty">💄 Beauty 22</a>
+      <a href="hotdeal-en.html#g-fashion">👗 Fashion 49</a>
+      <a href="hotdeal-en.html#g-home">🛏️ Home & furniture 4</a>
+      <a href="hotdeal-en.html#g-travel">✈️ Travel 5</a>
+    </div>
+    <a class="hd-more" href="hotdeal-en.html">🔥 See all hot deals (350) <span class="arr">→</span></a>
+  </section>
+  <script>
+(function(){
+  var API='https://hyetaekzone-stats.baglebagle.workers.dev', KEY='hz_rw';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href*="link.coupang.com/"]'), s=load();
+    if(a&&s&&/^hzm[0-9]+$/.test(s.sid||'')) a.href=a.href.replace(/([?&]subid=)[^&#]*/i,'$1'+s.sid);
+  },true);
+  var bar=document.getElementById('hz-rw'); if(!bar||!window.fetch) return;
+  fetch(API+'/rw/status').then(function(r){ return r.json(); }).then(function(st){
+    if(!st.on) return; bar.hidden=false;
+    var s=load(); if(!s||!s.token) return;
+    return fetch(API+'/me',{headers:{Authorization:'Bearer '+s.token}}).then(function(r){
+      if(r.status===401){ try{ localStorage.removeItem(KEY); }catch(e){} return; }
+      return r.json().then(function(d){
+        var t=document.getElementById('hz-rw-t');
+        if(d.needTerms){ delete s.sid; try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
+          t.textContent='🪙 '+d.nick+', agree to the terms to start earning'; document.getElementById('hz-rw-b').textContent='Agree to terms'; return; }
+        s.sid=d.subId; s.nick=d.nick; try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
+        t.textContent='';
+        t.appendChild(document.createTextNode('🪙 '+d.nick+' · points available '));
+        var b=document.createElement('b'); b.textContent=Number(d.sums.balance).toLocaleString('ko-KR')+'P'; t.appendChild(b);
+        t.appendChild(document.createTextNode(' · pending '));
+        var c=document.createElement('b'); c.textContent=Number(d.sums.pending).toLocaleString('ko-KR')+'P'; t.appendChild(c);
+        document.getElementById('hz-rw-b').textContent='My points';
+      });
+    });
+  }).catch(function(){});
+})();
+</script>
+  <!-- PARTNERS:END -->
+
+  <div class="tips">
+    <h2>🗣️ Korean words you will see</h2>
+    <div class="gl"><b>할인</b> <span>hal-in</span> discount</div>
+    <div class="gl"><b>1+1 / 2+1</b> <span>won-plus-won</span> buy 1 get 1 / buy 2 get 1</div>
+    <div class="gl"><b>쿠폰 받기</b> <span>coupon bat-gi</span> get the coupon (tap before paying)</div>
+    <div class="gl"><b>적립</b> <span>jeok-rip</span> earn points</div>
+    <div class="gl"><b>마감 / 종료</b> <span>ma-gam / jong-ryo</span> closing / ended</div>
+    <div class="gl"><b>본인인증</b> <span>bon-in-in-jeung</span> identity check (usually needs a phone in your name)</div>
+    <div class="gl"><b>로켓배송</b> <span>rocket bae-song</span> Coupang next-day delivery</div>
+  </div>
+
+  <footer>
+    HUBRIZ DolbomPlus Benefits<br>
+    Content updated: <b>Wednesday, December 16, 2026</b> · updated every night<br>
+    ※ Deals and conditions can change. Please check in each app or store before using.<br>
+    ※ Some support programs depend on your visa, health insurance or age.
+  </footer>
+
+</div>
+
+<script>(function(){var e=document.getElementById('today');if(e)e.textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});})();</script>
+<!-- HZ-TRACK:START — 방문·클릭 개수 집계 (개인정보 없음, scripts/site_kit.py 가 관리) -->
+<script>
+(function(){
+  var ENDPOINT='https://hyetaekzone-stats.baglebagle.workers.dev/e', PAGE='en', DAY=new Date().toISOString().slice(0,10);
+  function clean(s){ return String(s||'').replace(/\s*\d+$/,'').trim().slice(0,80); }
+  function track(type,label){
+    label=clean(label); if(!label) return;
+    try{ var k='hz_track|'+DAY+'|'+type+'|'+label; localStorage.setItem(k,(parseInt(localStorage.getItem(k),10)||0)+1); }catch(e){}
+    try{ navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify({page:PAGE,type:type,label:label})],{type:'text/plain;charset=UTF-8'})); }catch(e){}
+  }
+  window.hzTrack=track;
+  function on(sel,type,fn){ document.querySelectorAll(sel).forEach(function(a){ a.addEventListener('click',function(){ track(type,fn(a)); }); }); }
+  var txt=function(a){ return a.textContent; };
+  on('.card .btn', 'card', function(a){
+    var c=a.closest('.card'), w=c&&c.querySelector('.where'), s=c&&c.closest('section');
+    if(c&&c.classList.contains('ad')) return;
+    return (w?w.textContent.trim():'?')+(s&&s.id?'@'+s.id:''); });
+  on('.card.ad .btn', 'buy', function(a){ var w=a.closest('.card').querySelector('.where'); return (w?w.textContent.trim():'?')+'@'+PAGE; });
+  on('.toc a','toc',txt); on('.hd-cats a','cat',txt); on('.hd-filter a','filter',txt); on('.hd-sort a','sort',txt);
+  on('.sources a','source',txt); on('#hd-more','more',function(){ return '더 보기'; });
+  var ref=(location.search.match(/[?&]ref=([a-z]+)/)||[])[1];
+  track('visit',(window.innerWidth<600?'mobile':'desktop')+(ref?'·'+ref:''));
+  // 오늘 방문자 수 — 브라우저당 하루 한 번만 세고(한국 날짜), 맨 아래에 작게 보여 줌
+  var KDAY=new Date(Date.now()+9*3600e3).toISOString().slice(0,10), first=false;
+  try{ if(localStorage.getItem('hz_uniq')!==KDAY){ localStorage.setItem('hz_uniq',KDAY); first=true; } }catch(e){ first=true; }
+  if(first) track('uniq','day');
+  setTimeout(function(){
+    fetch(ENDPOINT.replace(/\/e$/,'/today')).then(function(r){ return r.json(); }).then(function(d){
+      var n=d&&d.visitors; if(!n) return;
+      var en=(document.documentElement.lang||'').indexOf('en')===0;
+      var el=document.createElement('p'); el.className='hz-visitors';
+      el.style.cssText='text-align:center;font-size:13px;color:var(--mut);margin:14px 0 0';
+      el.textContent=en?('👀 '+n.toLocaleString('en-US')+' visitors today'):('👀 오늘 '+n.toLocaleString('ko-KR')+'명이 방문했어요');
+      var f=document.querySelector('footer'); if(f) f.insertAdjacentElement('afterend',el); else document.body.appendChild(el);
+    }).catch(function(){});
+  }, first?1500:0);
+  window.hzStats=function(){ var o={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('hz_track|')===0) o[k]=localStorage.getItem(k); } return o; };
+})();
+</script>
+<!-- HZ-TRACK:END -->
+</body>
+</html>
