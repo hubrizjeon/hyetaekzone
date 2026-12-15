@@ -13,7 +13,19 @@ fi
 git add -A
 git commit -m "$MSG"
 # GitHub Actions(자동 정리·핫딜)가 먼저 올린 커밋이 있으면 합친 뒤 올립니다
-git pull --rebase -q || { echo "❌ GitHub 쪽 변경과 겹쳐 자동으로 합치지 못했습니다. git status 를 확인하세요."; exit 1; }
+# 겹친 곳이 핫딜 스크립트가 매번 새로 만드는 페이지뿐이면 이쪽(방금 만든 최신본)으로 정리합니다.
+if ! git pull --rebase -q; then
+  CONF=$(git diff --name-only --diff-filter=U)
+  OTHER=$(printf '%s\n' $CONF | grep -vxF -e index.html -e hotdeal.html -e my.html -e privacy.html -e admin.html -e terms.html || true)
+  if [ -n "$CONF" ] && [ -z "$OTHER" ]; then
+    echo "ℹ️ 자동 핫딜 새로고침과 겹친 페이지($CONF)를 이번 판으로 정리합니다."
+    git checkout --theirs $CONF && git add $CONF && GIT_EDITOR=true git rebase --continue >/dev/null
+  else
+    git rebase --abort || true
+    echo "❌ GitHub 쪽 변경과 겹쳐 자동으로 합치지 못했습니다 ($OTHER). git status 를 확인하세요."
+    exit 1
+  fi
+fi
 git push
 
 echo
