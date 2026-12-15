@@ -868,6 +868,20 @@
   on('.sources a','source',txt); on('#hd-more','more',function(){ return '더 보기'; });
   var ref=(location.search.match(/[?&]ref=([a-z]+)/)||[])[1];
   track('visit',(window.innerWidth<600?'mobile':'desktop')+(ref?'·'+ref:''));
+  // 오늘 방문자 수 — 브라우저당 하루 한 번만 세고(한국 날짜), 맨 아래에 작게 보여 줌
+  var KDAY=new Date(Date.now()+9*3600e3).toISOString().slice(0,10), first=false;
+  try{ if(localStorage.getItem('hz_uniq')!==KDAY){ localStorage.setItem('hz_uniq',KDAY); first=true; } }catch(e){ first=true; }
+  if(first) track('uniq','day');
+  setTimeout(function(){
+    fetch(ENDPOINT.replace(/\/e$/,'/today')).then(function(r){ return r.json(); }).then(function(d){
+      var n=d&&d.visitors; if(!n) return;
+      var en=(document.documentElement.lang||'').indexOf('en')===0;
+      var el=document.createElement('p'); el.className='hz-visitors';
+      el.style.cssText='text-align:center;font-size:13px;color:var(--mut);margin:14px 0 0';
+      el.textContent=en?('👀 '+n.toLocaleString('en-US')+' visitors today'):('👀 오늘 '+n.toLocaleString('ko-KR')+'명이 방문했어요');
+      var f=document.querySelector('footer'); if(f) f.insertAdjacentElement('afterend',el); else document.body.appendChild(el);
+    }).catch(function(){});
+  }, first?1500:0);
   window.hzStats=function(){ var o={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('hz_track|')===0) o[k]=localStorage.getItem(k); } return o; };
 })();
 </script>

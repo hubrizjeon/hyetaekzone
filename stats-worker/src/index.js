@@ -13,7 +13,7 @@
 import { handleReward, syncOrders, expirePoints } from './reward.js';
 
 const ORIGINS = ['https://hyetaekzone.pages.dev', 'https://hubrizjeon.github.io', 'https://benefits.hubriz.io'];
-const TYPES = new Set(['visit', 'card', 'toc', 'source', 'share', 'home', 'buy', 'filter', 'sort', 'more', 'cat', 'search', 'rw']);
+const TYPES = new Set(['visit', 'card', 'toc', 'source', 'share', 'home', 'buy', 'filter', 'sort', 'more', 'cat', 'search', 'rw', 'uniq']);   // uniq = 브라우저당 하루 1번 (오늘 방문자 수)
 const PAGES = new Set(['main', 'hotdeal']);
 
 const CP_HOST = 'https://api-gateway.coupang.com';
@@ -138,6 +138,15 @@ export default {
       }
       ctx.waitUntil(count(env, 'hotdeal', 'search', label));   // 검색어는 남기지 않고 결과 종류만 셉니다
       return new Response(body, { headers });
+    }
+
+    // 오늘 방문자 수 (페이지 맨 아래 작은 글씨) — 브라우저당 하루 한 번 보내는 uniq 개수의 합. 개인정보 없음
+    if (url.pathname === '/today' && req.method === 'GET') {
+      const headers = { ...cors, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' };
+      if (!allowed) return new Response('{"error":"forbidden"}', { status: 403, headers });
+      const day = kstDay(0);
+      const r = await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM daily WHERE day = ? AND type = 'uniq'").bind(day).first();
+      return new Response(JSON.stringify({ day, visitors: r ? r.n : 0 }), { headers });
     }
 
     if (url.pathname === '/stats' && req.method === 'GET') {

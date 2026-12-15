@@ -297,6 +297,11 @@ if(e)e.textContent=d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'�
 - `핫딜섹션_시안.html` — 확정된 안1+안3 혼합안
 - `가격비교_시안.html` — 노출/제외 카드와 야간 검사 순서
 
+### (a-00) 👀 오늘 방문자 수 — **2026-12-15**
+- 모든 페이지(혜택존·핫딜) 맨 아래 바닥글 밑에 작은 글씨 「👀 오늘 N명이 방문했어요」 (영어판 lang="en" 이면 "N visitors today"). 0명이면 안 보임.
+- 세는 법: 브라우저마다 한국 날짜 기준 하루 한 번 `uniq` 기록을 보냄 (localStorage `hz_uniq`). Worker `GET /today` 가 오늘 uniq 합계를 돌려줌 (60초 캐시). IP·기기 정보 없음. 같은 사람이 다른 기기·브라우저로 오면 따로 셈.
+- 코드: `scripts/site_kit.py` track_block(HZ-TRACK 블록), `stats-worker/src/index.js` /today.
+
 ### (a-0) 🗂️ 이번 주 주제별 모음 — **2026-12-15 구현 (대표 승인 시안 그대로)**
 - `hotdeal.html` 맨 위(검색창 아래)에 주제 4개 칸 + 주제마다 상품 6개(검색어당 2개) + 「쿠팡에서 더 보기」. 메인 핫딜 칸에는 「이번 주 주제별 모음」 칩 4개만.
 - 주제는 **`scripts/themes.json`** 에서 관리 — 매주 월요일 이 파일만 바꾸면 됨 (id 는 영문 소문자·숫자). 상품·가격은 `hotdeal.py` 가 실행될 때마다 쿠팡 검색 API로 새로 받음 (주제당 검색 3회).
