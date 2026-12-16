@@ -54,7 +54,7 @@ def meta(title, desc, url):
 <meta name="description" content="{E(desc)}">
 <meta name="theme-color" content="#e8622a">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="돌봄플러스 혜택존">
+<meta property="og:site_name" content="오늘의 실속 혜택">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{E(url)}">
@@ -66,7 +66,7 @@ def meta(title, desc, url):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="혜택존">
+<meta name="apple-mobile-web-app-title" content="실속 혜택">
 {M['META'][1]}
 """
 
