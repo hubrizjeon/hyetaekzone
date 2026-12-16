@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- HZ-META:START — scripts/site_kit.py 가 관리 -->
-<meta name="description" content="혜택존 관리자">
+<meta name="description" content="포인트 관리자">
 <meta name="theme-color" content="#e8622a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="오늘의 실속 혜택">
-<meta property="og:title" content="관리자 · 돌봄플러스 혜택존">
-<meta property="og:description" content="혜택존 관리자">
+<meta property="og:title" content="관리자 · 오늘의 실속 혜택">
+<meta property="og:description" content="포인트 관리자">
 <meta property="og:url" content="https://hyetaekzone.pages.dev/admin.html">
 <meta property="og:image" content="https://hyetaekzone.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="apple-mobile-web-app-title" content="실속 혜택">
 <!-- HZ-META:END -->
 
-<title>관리자 · 돌봄플러스 혜택존</title>
+<title>관리자 · 오늘의 실속 혜택</title>
 <style>
   :root{
     color-scheme:light;
@@ -341,7 +341,7 @@
 </header>
 
 <div class="wrap">
-  <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
+  <a class="hd-back" href="./">← 첫 화면으로</a>
 <style>
   .wrap{max-width:1120px}
   .ad-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
@@ -479,7 +479,7 @@
       if (!confirm(mon.value + ' 지급 내역을 받을까요? 계좌번호·주민번호가 들어 있어 기록에 남고, 파일은 안전한 곳에 보관해 주세요.')) return;
       const s = load() || {}; const r = await fetch(API + '/admin/export?month=' + mon.value, { headers: { Authorization: 'Bearer ' + (s.token || '') } });
       if (!r.ok) { alert('받지 못했어요'); return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `혜택존-지급내역-${mon.value}.csv`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `실속혜택-지급내역-${mon.value}.csv`;
       document.body.appendChild(a); a.click(); a.remove(); }));
     box.appendChild(ex);
     box.appendChild(el('p', 'ad-muted', '계좌로 직접 보낸 뒤 「지급 완료」를 눌러 주세요. 반려하면 포인트가 회원에게 돌아갑니다. 계좌·주민번호 보기는 기록에 남고, 주민번호는 세금 신고에만 쓰세요.'));

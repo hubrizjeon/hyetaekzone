@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""🔥 오늘의 핫딜 — 쿠팡파트너스 상품으로 혜택존 핫딜 칸과 전용 페이지를 다시 만든다.
+"""🔥 오늘의 핫딜 — 쿠팡파트너스 상품으로 메인 핫딜 칸과 전용 페이지를 다시 만든다.
 
   python3 scripts/hotdeal.py                   index.html 의 핫딜 칸 + hotdeal.html 갱신
   python3 scripts/hotdeal.py --check           파일은 건드리지 않고 무엇이 올라갈지만 출력
@@ -316,7 +316,7 @@ REWARD_TOP = (TOP_START + """ — scripts/hotdeal.py 가 만듭니다 (포인트
   <section class="hz-top" id="hz-top" hidden aria-label="포인트 적립">
     <div id="hz-top-out">
       <div class="t">🪙 로그인하고 포인트 받으세요</div>
-      <div class="s">혜택존 핫딜로 사면 포인트가 쌓이고, <b>1만 P부터 현금</b>으로 받아요</div>
+      <div class="s">여기 핫딜로 사면 포인트가 쌓이고, <b>1만 P부터 현금</b>으로 받아요</div>
       <div class="bonus" id="hz-top-bonus" hidden></div>
       <a class="hz-k" href="__API__/auth/kakao?back=my">__KAKAO__카카오로 간편하게 시작</a>
     </div>
@@ -329,8 +329,8 @@ REWARD_TOP = (TOP_START + """ — scripts/hotdeal.py 가 만듭니다 (포인트
   <div class="hz-dim" id="hz-dim" hidden></div>
   <div class="hz-sheet" id="hz-sheet" role="dialog" aria-modal="true" aria-labelledby="hz-sheet-h" hidden>
     <div class="grab" aria-hidden="true"></div>
-    <h2 id="hz-sheet-h">혜택존이 새로워졌어요 🎉</h2>
-    <p>이제 혜택존 핫딜로 사면 포인트가 쌓여요</p>
+    <h2 id="hz-sheet-h">포인트 적립이 생겼어요 🎉</h2>
+    <p>이제 핫딜로 사면 포인트가 쌓여요</p>
     <ol><li><span aria-hidden="true">💬</span><div>카카오로 로그인<em id="hz-sheet-bonus"></em></div></li><li><span aria-hidden="true">🛒</span><div>핫딜에서 「구매하러 가기」로 구매</div></li><li><span aria-hidden="true">💸</span><div>1만 P부터 현금으로 받기</div></li></ol>
     <a class="hz-k" href="__API__/auth/kakao?back=my">__KAKAO__카카오로 간편하게 시작</a>
     <button type="button" class="later" id="hz-sheet-x">나중에 할게요</button>
@@ -785,7 +785,7 @@ def apply_index(src, block):
 
 def build_page(index_src, picks, st, fb, now, tt=()):
     head = index_src[:index_src.index("</head>")]
-    head = re.sub(r"<title>.*?</title>", "<title>오늘의 핫딜 · 돌봄플러스 혜택존</title>", head, count=1, flags=re.S)
+    head = re.sub(r"<title>.*?</title>", "<title>오늘의 핫딜</title>", head, count=1, flags=re.S)
     head = K.page_head(head)
     if picks:
         fbtn = "\n".join(f'      <a href="#g-{fid}" data-f="{fid}" aria-pressed="false">{E(lb)}</a>'
@@ -819,13 +819,13 @@ def build_page(index_src, picks, st, fb, now, tt=()):
 
 <div class="wrap">
 
-  <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
+  <a class="hd-back" href="./">← 첫 화면으로</a>
 {NOTICE}
   <p class="hd-stamp">쿠팡 가격 확인: {E(st)} · 가격은 수시로 바뀝니다</p>{REWARD_BAR}{search_form('hd-sf')}
   <section id="hd-sres" aria-live="polite" hidden></section>{themes_page(tt, st)}{tools}
 {body}
 
-  <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
+  <a class="hd-back" href="./">← 첫 화면으로</a>
 
   <footer>
     오늘의 실속 혜택 · 오늘의 핫딜<br>

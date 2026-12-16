@@ -53,7 +53,7 @@ PAIRS = [
     ("쿠팡에서 보기 →", "View on Coupang →"),
     # 머리·꼬리
     ("<title>오늘의 핫딜</title>", "<title>Today’s hot deals</title>"),
-    ("← 혜택존으로 돌아가기", "← Back to Benefits"),
+    ("← 첫 화면으로", "← Back to main"),
     ("오늘의 실속 혜택 · 오늘의 핫딜", "Today’s money-saving deals · Today’s hot deals"),
     ("🔥 오늘의 <b>핫딜</b>", "🔥 Today’s <b>hot deals</b>"),
     ("쿠팡 골드박스 특가와 카테고리별 인기 상품을 모았어요. <b>이 페이지의 상품은 모두 제휴 광고</b>입니다.",

@@ -33,7 +33,7 @@ def _page(index_src, title, desc, path, h1, hello, body, noindex=False):
 </header>
 
 <div class="wrap">
-  <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
+  <a class="hd-back" href="./">← 첫 화면으로</a>
 {body}
   <footer>오늘의 실속 혜택 · <a href="terms.html">포인트 이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></footer>
 </div>
@@ -211,11 +211,11 @@ MY_BODY = f"""
 
   <section id="rw-login" hidden>
     <div class="card">
-      <div class="what">혜택존 핫딜로 사면 포인트가 쌓이고, 1만 포인트부터 현금으로 받아요</div>
+      <div class="what">핫딜로 사면 포인트가 쌓이고, 1만 포인트부터 현금으로 받아요</div>
       <p class="rw-bonus" id="rw-bonus-login" hidden></p>
       <ol class="rw-steps">
         <li>카카오로 로그인해요 (처음 한 번)</li>
-        <li>로그인한 휴대폰에서 혜택존 핫딜·검색의 「구매하러 가기」를 눌러요</li>
+        <li>로그인한 휴대폰에서 핫딜·검색의 「구매하러 가기」를 눌러요</li>
         <li>24시간 안에 쿠팡에서 결제하면 여기에 <b>적립 예정</b>으로 나타나요. 쿠팡이 구매를 알려주는 데 시간이 걸려 <b>보통 하루, 길면 이틀(48시간)</b>까지 걸려요</li>
       </ol>
       <a class="rw-kakao" href="{API}/auth/kakao?back=my">{KAKAO_ICON}카카오로 간편하게 시작</a>
@@ -403,7 +403,7 @@ ADMIN_SCRIPT = """<script>
       if (!confirm(mon.value + ' 지급 내역을 받을까요? 계좌번호·주민번호가 들어 있어 기록에 남고, 파일은 안전한 곳에 보관해 주세요.')) return;
       const s = load() || {}; const r = await fetch(API + '/admin/export?month=' + mon.value, { headers: { Authorization: 'Bearer ' + (s.token || '') } });
       if (!r.ok) { alert('받지 못했어요'); return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `혜택존-지급내역-${mon.value}.csv`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `실속혜택-지급내역-${mon.value}.csv`;
       document.body.appendChild(a); a.click(); a.remove(); }));
     box.appendChild(ex);
     box.appendChild(el('p', 'ad-muted', '계좌로 직접 보낸 뒤 「지급 완료」를 눌러 주세요. 반려하면 포인트가 회원에게 돌아갑니다. 계좌·주민번호 보기는 기록에 남고, 주민번호는 세금 신고에만 쓰세요.'));
@@ -537,7 +537,7 @@ ADMIN_BODY = f"""{ADMIN_CSS}
 # ───────────────────────── 개인정보 처리방침 ─────────────────────────
 PRIVACY_BODY = f"""
   <div class="card rw-doc">
-    <p>HUBRIZ 돌봄플러스 혜택존(이하 "혜택존")은 포인트 적립과 현금 교환을 위해 아래와 같이 필요한 개인정보만 처리합니다.</p>
+    <p>오늘의 실속 혜택(이하 "서비스", 운영 ㈜휴브리스)은 포인트 적립과 현금 교환을 위해 아래와 같이 필요한 개인정보만 처리합니다.</p>
     <h3>1. 처리하는 정보</h3>
     <ul>
       <li>카카오 로그인 시: 카카오 회원번호, 닉네임</li>
@@ -569,10 +569,10 @@ PRIVACY_BODY = f"""
 
 TERMS_BODY = """
   <div class="card rw-doc">
-    <p>이 약관은 HUBRIZ 돌봄플러스 혜택존(이하 "혜택존")의 포인트 적립과 현금 교환에 관한 약속입니다. 처음 로그인할 때 동의해 주셔야 적립이 시작됩니다.</p>
+    <p>이 약관은 오늘의 실속 혜택(이하 "서비스", 운영 ㈜휴브리스)의 포인트 적립과 현금 교환에 관한 약속입니다. 처음 로그인할 때 동의해 주셔야 적립이 시작됩니다.</p>
     <h3>제1조 (포인트가 쌓이는 방법)</h3>
-    <ul><li>카카오로 로그인한 기기에서 혜택존의 쿠팡 링크(핫딜·검색의 「구매하러 가기」)를 누르고 24시간 안에 쿠팡에서 결제한 구매에 포인트가 쌓입니다.</li>
-        <li>포인트는 그 구매로 혜택존이 쿠팡에서 받는 수수료에 적립 비율을 곱한 만큼입니다. 적립 비율은 「내 포인트 → 적립 규정」에 표시되며, 바뀌면 그 뒤 새로 확인되는 구매부터 적용하고 이미 확인된 구매에는 소급하지 않습니다.</li>
+    <ul><li>카카오로 로그인한 기기에서 이 서비스의 쿠팡 링크(핫딜·검색의 「구매하러 가기」)를 누르고 24시간 안에 쿠팡에서 결제한 구매에 포인트가 쌓입니다.</li>
+        <li>포인트는 그 구매로 이 서비스가 쿠팡에서 받는 수수료에 적립 비율을 곱한 만큼입니다. 적립 비율은 「내 포인트 → 적립 규정」에 표시되며, 바뀌면 그 뒤 새로 확인되는 구매부터 적용하고 이미 확인된 구매에는 소급하지 않습니다.</li>
         <li>처음 가입(이 약관에 동의)하면 가입 축하 포인트(현재 1,000P)를 한 번 드립니다. 같은 카카오 계정으로는 탈퇴 후 다시 가입해도 다시 드리지 않으며, 가입 축하 포인트도 제4조 유효기간을 따릅니다.</li>
         <li>적립은 쿠팡 파트너스가 알려주는 구매 기록만을 기준으로 합니다. 쿠팡이 집계하지 않은 구매(로그인하지 않은 상태, 다른 사이트 링크, 쿠팡 정책상 제외되는 구매 등)는 적립되지 않습니다.</li></ul>
     <h3>제2조 (적립 예정과 적립 완료)</h3>
@@ -600,12 +600,12 @@ TERMS_BODY = """
 
 def build(index_src):
     """(my.html, privacy.html, admin.html, terms.html) 내용을 돌려준다."""
-    my = _page(index_src, "내 적립 · 돌봄플러스 혜택존", "혜택존 핫딜로 사면 포인트가 쌓이고 1만 포인트부터 현금으로 받아요", "my.html",
-               "🪙 내 <b>포인트</b>", "카카오로 로그인하고 혜택존 핫딜로 사면 포인트가 쌓여요. <b>1만 포인트부터 현금</b>으로 받을 수 있어요.", MY_BODY)
-    pv = _page(index_src, "개인정보 처리방침 · 돌봄플러스 혜택존", "혜택존 포인트 적립 개인정보 처리방침", "privacy.html",
+    my = _page(index_src, "내 적립 · 오늘의 실속 혜택", "핫딜로 사면 포인트가 쌓이고 1만 포인트부터 현금으로 받아요", "my.html",
+               "🪙 내 <b>포인트</b>", "카카오로 로그인하고 핫딜로 사면 포인트가 쌓여요. <b>1만 포인트부터 현금</b>으로 받을 수 있어요.", MY_BODY)
+    pv = _page(index_src, "개인정보 처리방침 · 오늘의 실속 혜택", "포인트 적립 개인정보 처리방침", "privacy.html",
                "개인정보 <b>처리방침</b>", "포인트 적립과 현금 교환에 필요한 정보만 받습니다.", PRIVACY_BODY)
-    ad = _page(index_src, "관리자 · 돌봄플러스 혜택존", "혜택존 관리자", "admin.html",
+    ad = _page(index_src, "관리자 · 오늘의 실속 혜택", "포인트 관리자", "admin.html",
                "🛠️ <b>관리자</b>", "회원·포인트·현금 교환을 관리합니다.", ADMIN_BODY, noindex=True)
-    tm = _page(index_src, "포인트 이용약관 · 돌봄플러스 혜택존", "혜택존 포인트 적립·현금 교환 이용약관", "terms.html",
+    tm = _page(index_src, "포인트 이용약관 · 오늘의 실속 혜택", "포인트 적립·현금 교환 이용약관", "terms.html",
                "포인트 <b>이용약관</b>", "포인트 적립과 현금 교환에 관한 약속입니다.", TERMS_BODY.replace("{OFFICER}", OFFICER))
     return my, pv, ad, tm
