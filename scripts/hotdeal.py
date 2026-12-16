@@ -811,7 +811,6 @@ def build_page(index_src, picks, st, fb, now, tt=()):
 
 <header>
   <div class="wrap">
-    <div class="brand">💙 HUBRIZ 돌봄플러스 혜택존</div>
     <h1>🔥 오늘의 <b>핫딜</b></h1>
     <div class="date" id="today">{today_text(now)}</div>
     <p class="hello">쿠팡 골드박스 특가와 카테고리별 인기 상품을 모았어요. <b>이 페이지의 상품은 모두 제휴 광고</b>입니다.</p>
@@ -829,7 +828,7 @@ def build_page(index_src, picks, st, fb, now, tt=()):
   <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
 
   <footer>
-    HUBRIZ 돌봄플러스 혜택존 · 오늘의 핫딜<br>
+    오늘의 실속 혜택 · 오늘의 핫딜<br>
     이 페이지의 모든 상품 링크는 쿠팡 파트너스 제휴 링크입니다.<br>
     ※ 가격·배송 조건은 수시로 바뀝니다. 구매 전 쿠팡에서 최종 확인해 주세요.
   </footer>

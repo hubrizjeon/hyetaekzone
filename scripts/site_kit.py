@@ -13,10 +13,10 @@ import html
 SITE = "https://hyetaekzone.pages.dev/"
 STATS = "https://hyetaekzone-stats.baglebagle.workers.dev/e"
 SHARE_URL = SITE + "?ref=share"
-TITLE = "오늘의 실속 혜택 · 돌봄플러스 혜택존"
-DESC = "돌봄·가사 선생님을 위한 오늘의 혜택 모음. 정부 지원부터 장보기·커피 쿠폰까지 큰 글씨로 매일 새로 정리합니다."
-SHARE_TEXT = "돌봄·가사 선생님을 위한 오늘의 혜택 모음이에요. 큰 글씨로 매일 새로 정리돼요."
-HOT_TITLE = "🔥 오늘의 핫딜 · 돌봄플러스 혜택존"
+TITLE = "오늘의 실속 혜택"
+DESC = "오늘 바로 쓸 수 있는 혜택 모음. 정부 지원부터 장보기·커피 쿠폰까지 큰 글씨로 매일 새로 정리합니다."
+SHARE_TEXT = "오늘 바로 쓸 수 있는 혜택 모음이에요. 큰 글씨로 매일 새로 정리돼요."
+HOT_TITLE = "🔥 오늘의 핫딜"
 HOT_DESC = "쿠팡 골드박스 특가와 카테고리별 인기 상품 모음 (쿠팡 파트너스 제휴 광고)"
 VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1">'
 E = lambda s: html.escape(str(s), quote=True)
@@ -39,6 +39,13 @@ CSS = CSS_START + """
   .hz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#241c12;color:#fff;
     padding:14px 18px;border-radius:14px;font-size:17px;font-weight:700;z-index:50;width:max-content;max-width:90%;text-align:center}
   .hz-tools[hidden],.hz-guide[hidden],.hz-share-end[hidden],.hz-tools [hidden]{display:none!important}
+  /* 목차 — 스크롤해도 맨 위에 붙어서, 가로로 밀어 다른 메뉴를 바로 고를 수 있게 */
+  .toc{position:sticky;top:0;z-index:40;margin:16px -16px 6px;padding:10px 16px;background:var(--bg);
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    border-bottom:2px solid var(--line)}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto;white-space:nowrap}
+  section{scroll-margin-top:84px}
   """ + CSS_END
 
 
@@ -79,7 +86,7 @@ TOOLS = f"""  {M['TOOLS'][0]} — scripts/site_kit.py 가 관리 -->
 
 SHARE = f"""  {M['SHARE'][0]} — scripts/site_kit.py 가 관리 -->
   <div class="hz-share-end" hidden>
-    도움이 됐다면 동료 선생님께도 알려 주세요 💙
+    도움이 됐다면 가족·친구에게도 알려 주세요 💙
     <button type="button" class="hz-share" data-share>📤 공유하기</button>
   </div>
   {M['SHARE'][1]}

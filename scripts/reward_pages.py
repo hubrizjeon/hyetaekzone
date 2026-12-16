@@ -27,7 +27,6 @@ def _page(index_src, title, desc, path, h1, hello, body, noindex=False):
 
 <header>
   <div class="wrap">
-    <div class="brand">💙 HUBRIZ 돌봄플러스 혜택존</div>
     <h1>{h1}</h1>
     <p class="hello">{hello}</p>
   </div>
@@ -36,7 +35,7 @@ def _page(index_src, title, desc, path, h1, hello, body, noindex=False):
 <div class="wrap">
   <a class="hd-back" href="./">← 혜택존으로 돌아가기</a>
 {body}
-  <footer>HUBRIZ 돌봄플러스 혜택존 · <a href="terms.html">포인트 이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></footer>
+  <footer>오늘의 실속 혜택 · <a href="terms.html">포인트 이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></footer>
 </div>
 </body>
 </html>

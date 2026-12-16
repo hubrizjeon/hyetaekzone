@@ -5,7 +5,7 @@
 - 쿠팡 칸은 한국어판과 똑같이 나오도록 scripts/hotdeal.py 가 한국어판을 만든 뒤 여기서 영어로 옮깁니다.
   상품 이름은 쿠팡이 한국어로만 주므로 그대로 둡니다 (구매는 누구나 가능).
 - 쿠팡 파트너스 고지 문장(한국어)은 의무 문구라 남기고 영어 설명을 덧붙입니다.
-- en.html 에서 관리하는 곳: PARTNERS 마커 안, HOTDEAL-CSS 마커 안, HZ-META, HZ-TRACK, HZ-LANG.
+- en.html 에서 관리하는 곳: PARTNERS 마커 안, HOTDEAL-CSS·HZ-KIT-CSS 마커 안, HZ-META, HZ-TRACK, HZ-LANG.
 """
 import datetime, re
 
@@ -16,9 +16,9 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
-TITLE = "Today’s money-saving deals · DolbomPlus Benefits"
+TITLE = "Today’s money-saving deals"
 DESC = "Daily deals you can use in Korea — health check-ups, groceries, coffee and Coupang hot deals, in big easy letters."
-HOT_TITLE = "🔥 Today’s hot deals · DolbomPlus Benefits"
+HOT_TITLE = "🔥 Today’s hot deals"
 HOT_DESC = "Coupang Gold Box deals and popular items (Coupang Partners affiliate ads)"
 
 GROUP_EN = {
@@ -52,10 +52,9 @@ PAIRS = [
     ('<span class="adtag">광고</span>', '<span class="adtag">Ad</span>'), (" · 광고<", " · Ad<"),
     ("쿠팡에서 보기 →", "View on Coupang →"),
     # 머리·꼬리
-    ("<title>오늘의 핫딜 · 돌봄플러스 혜택존</title>", "<title>Today’s hot deals · DolbomPlus Benefits</title>"),
+    ("<title>오늘의 핫딜</title>", "<title>Today’s hot deals</title>"),
     ("← 혜택존으로 돌아가기", "← Back to Benefits"),
-    ("HUBRIZ 돌봄플러스 혜택존 · 오늘의 핫딜", "HUBRIZ DolbomPlus Benefits · Today’s hot deals"),
-    ("💙 HUBRIZ 돌봄플러스 혜택존", "💙 HUBRIZ DolbomPlus Benefits"),
+    ("오늘의 실속 혜택 · 오늘의 핫딜", "Today’s money-saving deals · Today’s hot deals"),
     ("🔥 오늘의 <b>핫딜</b>", "🔥 Today’s <b>hot deals</b>"),
     ("쿠팡 골드박스 특가와 카테고리별 인기 상품을 모았어요. <b>이 페이지의 상품은 모두 제휴 광고</b>입니다.",
      "Coupang Gold Box deals and popular items by category. <b>All products on this page are affiliate ads.</b> "
@@ -225,6 +224,9 @@ def en_index(en_src, ko_block, groups, themes, st_ko, st_en, now, css, css_start
     out = en_src[:s] + block + en_src[e:]
     s, e = out.index(css_start), out.index(css_end) + len(css_end)
     out = out[:s] + css + out[e:]
+    if K.CSS_START in out:                  # 공통 장치 CSS(목차 고정 등)도 한국어판과 똑같이
+        a, b = out.index(K.CSS_START), out.index(K.CSS_END) + len(K.CSS_END)
+        out = out[:a] + K.CSS + out[b:]
     out = K._replace_marked(out, "META", K.meta(TITLE, DESC, K.SITE + EN_INDEX).replace('content="ko_KR"', 'content="en_US"'))
     out = K._replace_marked(out, "TRACK", K.track_block("en"))
     out = put_lang(out, "en")

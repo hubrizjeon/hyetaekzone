@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#e8622a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="돌봄플러스 혜택존">
-<meta property="og:title" content="Today’s money-saving deals · DolbomPlus Benefits">
+<meta property="og:title" content="Today’s money-saving deals">
 <meta property="og:description" content="Daily deals you can use in Korea — health check-ups, groceries, coffee and Coupang hot deals, in big easy letters.">
 <meta property="og:url" content="https://hyetaekzone.pages.dev/en.html">
 <meta property="og:image" content="https://hyetaekzone.pages.dev/og.png">
@@ -320,6 +320,13 @@
   .hz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#241c12;color:#fff;
     padding:14px 18px;border-radius:14px;font-size:17px;font-weight:700;z-index:50;width:max-content;max-width:90%;text-align:center}
   .hz-tools[hidden],.hz-guide[hidden],.hz-share-end[hidden],.hz-tools [hidden]{display:none!important}
+  /* 목차 — 스크롤해도 맨 위에 붙어서, 가로로 밀어 다른 메뉴를 바로 고를 수 있게 */
+  .toc{position:sticky;top:0;z-index:40;margin:16px -16px 6px;padding:10px 16px;background:var(--bg);
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    border-bottom:2px solid var(--line)}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto;white-space:nowrap}
+  section{scroll-margin-top:84px}
   /* HZ-KIT-CSS:END */
 </style>
 <style>
@@ -331,10 +338,9 @@
 
 <header>
   <div class="wrap">
-    <div class="brand">💙 HUBRIZ DolbomPlus Benefits</div>
     <h1>Today’s <b>money-saving deals</b></h1>
     <div class="date" id="today">Wednesday, December 16, 2026</div>
-    <p class="hello">Thank you for your hard work today. We collect deals you can actually use in Korea — from free health check-ups to coffee and groceries — in big, easy letters. <b>Just tap a button</b> to open it.</p>
+    <p class="hello">We collect deals you can actually use in Korea — from free health check-ups to coffee and groceries — in big, easy letters. <b>Just tap a button</b> to open it.</p>
   </div>
 </header>
 
@@ -438,7 +444,7 @@
       <span class="cat-emoji">🔥</span>
       <div>
         <div class="cat-title">Today’s hot deals</div>
-        <div class="cat-note">Coupang Gold Box & popular items · affiliate links · as of Dec 16, 6:55 PM</div>
+        <div class="cat-note">Coupang Gold Box & popular items · affiliate links · as of Dec 16, 11:48 PM</div>
       </div>
     </div>
     <div class="hd-notice">
@@ -459,33 +465,33 @@
     </form>
     <div class="card ad" data-g="food" data-p="15900" data-o="0" data-gb="1">
       <div class="tagrow"><span class="where">Food</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
-      <img class="hd-img" src="https://img4a.coupangcdn.com/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg" alt="코카콜라 오리지널" loading="lazy">
+      <img class="hd-img" src="https://img3c.coupangcdn.com/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg" alt="코카콜라 오리지널" loading="lazy">
       <div class="what">코카콜라 오리지널</div>
-      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩15,900</b> <small>(checked Dec 16, 6:55 PM)</small></span></div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩15,900</b> <small>(checked Dec 16, 11:48 PM)</small></span></div>
       <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
       <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
       <span class="badge info">Prices change often · check on Coupang</span>
       <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=9371774&amp;itemId=21184770164&amp;vendorItemId=88377301422&amp;traceid=V0-143-90293e766f4ba76f&amp;pt=0&amp;slot=1" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
     </div>
-    <div class="card ad" data-g="life" data-p="21500" data-o="1" data-gb="1">
-      <div class="tagrow"><span class="where">Household</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
-      <img class="hd-img" src="https://image15.coupangcdn.com/image/retail/images/156598096570083-90d30e76-0aed-43fc-b63a-dabc28cba1f7.jpg" alt="깨끗한나라 순수 프리미엄 더 퍼스트 천연펄프 3겹 고급롤화장지" loading="lazy">
-      <div class="what">깨끗한나라 순수 프리미엄 더 퍼스트 천연펄프 3겹 고급롤화장지</div>
-      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩21,500</b> <small>(checked Dec 16, 6:55 PM)</small></span></div>
-      <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
-      <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
-      <span class="badge info">Prices change often · check on Coupang</span>
-      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=8261290138&amp;itemId=23799287068&amp;vendorItemId=3008436205&amp;traceid=V0-143-52a81dcb33d04497&amp;pt=0&amp;slot=2" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
-    </div>
-    <div class="card ad" data-g="baby" data-p="10890" data-o="2" data-gb="1">
+    <div class="card ad" data-g="baby" data-p="10890" data-o="1" data-gb="1">
       <div class="tagrow"><span class="where">Baby</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
-      <img class="hd-img" src="https://image6.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg" alt="코멧 오리지널 유아용 아기물티슈 캡형" loading="lazy">
+      <img class="hd-img" src="https://image1.coupangcdn.com/image/retail/images/44344613265746-312dd5ae-8844-4536-80c8-4110a24dd8c8.jpg" alt="코멧 오리지널 유아용 아기물티슈 캡형" loading="lazy">
       <div class="what">코멧 오리지널 유아용 아기물티슈 캡형</div>
-      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩10,890</b> <small>(checked Dec 16, 6:55 PM)</small></span></div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩10,890</b> <small>(checked Dec 16, 11:48 PM)</small></span></div>
       <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
       <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
       <span class="badge info">Prices change often · check on Coupang</span>
-      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=188227098&amp;itemId=537550763&amp;vendorItemId=4403776090&amp;traceid=V0-143-91fd29a018dd6edb&amp;pt=0&amp;slot=3" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
+      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=188227098&amp;itemId=537550763&amp;vendorItemId=4403776090&amp;traceid=V0-143-91fd29a018dd6edb&amp;pt=0&amp;slot=2" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
+    </div>
+    <div class="card ad" data-g="life" data-p="10900" data-o="2" data-gb="1">
+      <div class="tagrow"><span class="where">Household</span><span class="adtag">Ad</span><span class="gbtag">🔥 Gold Box</span></div>
+      <img class="hd-img" src="https://image1.coupangcdn.com/image/retail/images/57158726844058-5f532d39-0cbe-4379-ac54-9f6c2593b978.jpg" alt="액츠 퍼펙트 실내건조 일반용 프레시 플로럴향 액상세제 본품" loading="lazy">
+      <div class="what">액츠 퍼펙트 실내건조 일반용 프레시 플로럴향 액상세제 본품</div>
+      <div class="how"><span class="ic">💰</span><span>Coupang price <b>₩10,900</b> <small>(checked Dec 16, 11:48 PM)</small></span></div>
+      <div class="how"><span class="ic">🏷️</span><span>Coupang Gold Box pick</span></div>
+      <div class="how"><span class="ic">🚚</span><span>🚀 Rocket delivery · shipping fee on Coupang</span></div>
+      <span class="badge info">Prices change often · check on Coupang</span>
+      <a class="btn" href="https://link.coupang.com/re/AFFSDP?lptag=AF7078394&amp;subid=hyetaekzone&amp;pageKey=9711973763&amp;itemId=23804197823&amp;vendorItemId=85574305199&amp;traceid=V0-143-758202ceb21ad815&amp;pt=0&amp;slot=3" target="_blank" rel="noopener nofollow sponsored">Buy on Coupang <span class="arr">→</span></a>
     </div>
     <div class="hd-themes"><b>This week’s picks by theme</b>
       <a href="hotdeal-en.html#t-warm" style="--c:#dc2626">🔥 Stay warm this winter</a>
@@ -496,14 +502,14 @@
     <div class="hd-cats"><b>Browse by category</b>
       <a href="hotdeal-en.html#g-gb">🔥 Gold Box deals 26</a>
       <a href="hotdeal-en.html#g-life">🧻 Household 39</a>
-      <a href="hotdeal-en.html#g-food">🍚 Food 35</a>
+      <a href="hotdeal-en.html#g-food">🍚 Food 38</a>
       <a href="hotdeal-en.html#g-kitchen">🍳 Kitchen 13</a>
       <a href="hotdeal-en.html#g-beauty">💄 Beauty 20</a>
-      <a href="hotdeal-en.html#g-fashion">👗 Fashion 44</a>
+      <a href="hotdeal-en.html#g-fashion">👗 Fashion 46</a>
       <a href="hotdeal-en.html#g-home">🛏️ Home & furniture 7</a>
       <a href="hotdeal-en.html#g-travel">✈️ Travel 6</a>
     </div>
-    <a class="hd-more" href="hotdeal-en.html">🔥 See all hot deals (342) <span class="arr">→</span></a>
+    <a class="hd-more" href="hotdeal-en.html">🔥 See all hot deals (344) <span class="arr">→</span></a>
   </section>
   <script>
 (function(){
@@ -549,7 +555,7 @@
   </div>
 
   <footer>
-    HUBRIZ DolbomPlus Benefits<br>
+    Today’s money-saving deals<br>
     Content updated: <b>Wednesday, December 16, 2026</b> · updated every night<br>
     ※ Deals and conditions can change. Please check in each app or store before using.<br>
     ※ Some support programs depend on your visa, health insurance or age.

@@ -320,6 +320,13 @@
   .hz-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#241c12;color:#fff;
     padding:14px 18px;border-radius:14px;font-size:17px;font-weight:700;z-index:50;width:max-content;max-width:90%;text-align:center}
   .hz-tools[hidden],.hz-guide[hidden],.hz-share-end[hidden],.hz-tools [hidden]{display:none!important}
+  /* 목차 — 스크롤해도 맨 위에 붙어서, 가로로 밀어 다른 메뉴를 바로 고를 수 있게 */
+  .toc{position:sticky;top:0;z-index:40;margin:16px -16px 6px;padding:10px 16px;background:var(--bg);
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    border-bottom:2px solid var(--line)}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto;white-space:nowrap}
+  section{scroll-margin-top:84px}
   /* HZ-KIT-CSS:END */
 </style>
 </head>
@@ -327,7 +334,6 @@
 
 <header>
   <div class="wrap">
-    <div class="brand">💙 HUBRIZ 돌봄플러스 혜택존</div>
     <h1>포인트 <b>이용약관</b></h1>
     <p class="hello">포인트 적립과 현금 교환에 관한 약속입니다.</p>
   </div>
@@ -364,7 +370,7 @@
     <p class="rw-fine">시행일: 2026년 9월 12일 (약관 버전 2026-09-12)</p>
   </div>
 
-  <footer>HUBRIZ 돌봄플러스 혜택존 · <a href="terms.html">포인트 이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></footer>
+  <footer>오늘의 실속 혜택 · <a href="terms.html">포인트 이용약관</a> · <a href="privacy.html">개인정보 처리방침</a></footer>
 </div>
 </body>
 </html>
